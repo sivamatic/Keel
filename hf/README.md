@@ -1,6 +1,6 @@
 ---
 # Hugging Face model card for the Keel weights. Staged here; nothing in hf/ is uploaded automatically.
-# Fill every "TBD" from docs/benchmarks before upload (RELEASE_CHECKLIST.md, steps 1 and 9).
+# Fill every "TBD" from docs/benchmarks before upload (see RELEASING.md).
 license: apache-2.0
 language:
   - en

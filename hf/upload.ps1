@@ -1,6 +1,6 @@
 # Hugging Face upload for the Keel weights. NOT EXECUTED BY ANYONE YET.
 #
-# Every command is commented out on purpose. Read RELEASE_CHECKLIST.md (step "Hugging Face upload")
+# Every command is commented out on purpose. Read RELEASING.md
 # and hf/FILES.md, then uncomment and run the lines one at a time from the repo root.
 #
 # Prerequisites (one-time, by the maintainer):

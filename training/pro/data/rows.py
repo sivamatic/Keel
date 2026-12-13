@@ -10,12 +10,12 @@ import random
 import sys
 from pathlib import Path
 
-KIT = Path(os.environ.get("DI_KIT", r"$KEEL_WORK\decision-index"))
+KIT = Path(os.environ.get("DI_KIT", os.path.join(os.environ.get("KEEL_WORK", "work"), "decision-index")))
 if str(KIT) not in sys.path:
     sys.path.insert(0, str(KIT))
 
-RAW = Path(os.environ.get("KEEL_PRO_RAW", r"$KEEL_WORK\pro\raw"))
-OUT = Path(os.environ.get("KEEL_PRO_DATA", r"$KEEL_WORK\pro\data"))
+RAW = Path(os.environ.get("KEEL_PRO_RAW", os.path.join(os.environ.get("KEEL_WORK", "work"), "pro/raw")))
+OUT = Path(os.environ.get("KEEL_PRO_DATA", os.path.join(os.environ.get("KEEL_WORK", "work"), "pro/data")))
 
 # Paths the generators must never read (contract Phase 3 / task rule 2). Checked by guard().
 FORBIDDEN = [

@@ -19,7 +19,7 @@ from pathlib import Path
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 
-RAW = Path(os.environ.get("KEEL_PRO_RAW", r"$KEEL_WORK\pro\raw"))
+RAW = Path(os.environ.get("KEEL_PRO_RAW", os.path.join(os.environ.get("KEEL_WORK", "work"), "pro/raw")))
 LOCK = RAW / "fetch-lock.json"
 
 GIT = {

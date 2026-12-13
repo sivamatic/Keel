@@ -9,6 +9,7 @@ cases stay whole.
 usage: python scripts/di/score_sample.py --results <run>/results.jsonl --sample $KEEL_WORK/di-samples/dev.jsonl.gz
                                           [--suite-dir $KEEL_WORK/decision-index/suite-0.3] [--boot 200] [--out <dir>]
 """
+import os
 import argparse
 import collections
 import contextlib
@@ -68,7 +69,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", required=True)
     ap.add_argument("--sample", required=True)
-    ap.add_argument("--suite-dir", default="$KEEL_WORK/decision-index/suite-0.3")
+    ap.add_argument("--suite-dir", default=os.path.join(os.environ.get("KEEL_WORK", "work"), "decision-index/suite-0.3"))
     ap.add_argument("--boot", type=int, default=200)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out")

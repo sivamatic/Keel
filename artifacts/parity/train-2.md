@@ -1,6 +1,6 @@
 # train-2 lab notebook (larger line: teacher, Keel-3-Pro, distillation)
 
-Rules: CONTRACT.md. I never open `eval-blind*.ts` or `artifacts/parity/blind/**`.
+Rules: [CONTRACT.md](CONTRACT.md). This line never opened `eval-blind*.ts` or `artifacts/parity/blind/**`.
 Held-out fixtures (holdout-20, holdout-b-20, open-60 via `training/data/evals.json`) are only *reported*
 (raw-margin accuracy, no temperature/blend); selection uses dev loss (v3 dev).
 

@@ -11,9 +11,9 @@
 param(
   [string]$HfRepo = "neerumsr/keel-pro",
   [string]$HfGguf = "neerumsr/keel-pro-GGUF",
-  [string]$Run = "$KEEL_WORK/pro/runs/soup78",      # adapter in $Run/soup (it7+it8 average)
-  [string]$Base = "$KEEL_WORK/models/Qwen3.5-27B",
-  [string]$Gguf = "$KEEL_WORK/gguf",
+  [string]$Run = (Join-Path $(if ($env:KEEL_WORK) { $env:KEEL_WORK } else { "work" }) "pro/runs/soup78"),      # adapter in $Run/soup (it7+it8 average)
+  [string]$Base = (Join-Path $(if ($env:KEEL_WORK) { $env:KEEL_WORK } else { "work" }) "models/Qwen3.5-27B"),
+  [string]$Gguf = (Join-Path $(if ($env:KEEL_WORK) { $env:KEEL_WORK } else { "work" }) "gguf"),
   [string]$Revision = "v1.0.0",
   [string]$Stage = "hf/_stage-pro",
   [switch]$Public,

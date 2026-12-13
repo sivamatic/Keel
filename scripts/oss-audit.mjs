@@ -34,7 +34,7 @@ if (!RANK[FAIL_ON]) {
   process.exit(2);
 }
 
-// Large files that are reviewed and intentionally tracked (see RELEASE_CHECKLIST.md, "Size").
+// Large files that are reviewed and intentionally tracked (see RELEASING.md).
 const ALLOW_LARGE = [/^models\/keel-[23]\/onnx\/model_quantized\.onnx$/];
 // This scanner's own rule table would match itself.
 const SKIP_PATHS = [/^scripts\/oss-audit\.mjs$/, /^node_modules\//];

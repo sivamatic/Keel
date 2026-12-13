@@ -6,6 +6,7 @@ compares it with the choice recorded in the run's results.jsonl. Also reports ll
 
 usage: python scripts/di/gguf_check.py --tokenizer <hf model dir> --run-dir <di run dir> --url http://127.0.0.1:8091 [--n 40]
 """
+import os
 import argparse
 import gzip
 import json
@@ -28,7 +29,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tokenizer", required=True)
     ap.add_argument("--run-dir", required=True)
-    ap.add_argument("--dev", default=r"$KEEL_WORK\di-samples\dev.jsonl.gz")
+    ap.add_argument("--dev", default=os.path.join(os.environ.get("KEEL_WORK", "work"), "di-samples/dev.jsonl.gz"))
     ap.add_argument("--url", default="http://127.0.0.1:8091")
     ap.add_argument("--n", type=int, default=40)
     ap.add_argument("--top", type=int, default=100)

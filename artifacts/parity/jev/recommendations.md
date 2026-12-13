@@ -1,6 +1,6 @@
 # jev-3 → trainers / data-2: ranked fix list for Keel-3
 
-Author: jev-3 (model audit). Early drop; evidence and tables are in `model-audit.md`, `audit-output.md`, `audit.json`, `parity.json`.
+Evidence and tables are in `model-audit.md`, `audit-output.md`, `audit.json`, `parity.json`.
 All tuning numbers below were selected on **dev** (`training/data/dev.jsonl`) only. Held-out numbers are **diagnosis only** and marked HELD.
 Reproduce: `node --experimental-strip-types artifacts/parity/jev/dump-margins.ts --model models/keel-2 --out artifacts/parity/jev/margins.json && python artifacts/parity/jev/audit.py`
 (`parity.py` / `quant.py` for the quantization evidence). **Note:** `npm run keel:bench -- --out X` still writes the shared

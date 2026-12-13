@@ -25,7 +25,7 @@ with the reason.
 ## Releases
 
 Semantic Versioning for the package; model ids (`decider-X.Y.Z`) never change meaning once published, so pinned
-clients keep their behaviour. Each release follows [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) and is recorded in
+clients keep their behaviour. Each release follows [RELEASING.md](RELEASING.md) and is recorded in
 [CHANGELOG.md](CHANGELOG.md).
 
 ## Code of conduct

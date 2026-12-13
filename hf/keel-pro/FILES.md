@@ -27,7 +27,7 @@ full bf16 merged checkpoints, optimizer state.
 
 ## Steps
 
-1. Resolve the blockers in `RELEASE_CHECKLIST.md` section 3 (Keel-Pro) first.
+1. Follow `RELEASING.md` (checks before any upload).
 2. Confirm the MODEL_CARD numbers match `artifacts/parity/pro/di-results.md`.
 3. Run `node scripts/oss-audit.mjs --fail-on medium`.
 4. `hf auth login`, then from the repo root: `pwsh hf/keel-pro/upload.ps1` (repos are created **private**; add `-Public`,

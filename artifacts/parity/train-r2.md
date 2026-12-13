@@ -1,9 +1,7 @@
 # trainer-r2 lab notebook (Keel round 2, resumed after network outage)
 
-Rules: CONTRACT.md. I never open `src/lib/decider/eval-blind*.ts` or `artifacts/parity/blind/**`; blind numbers only as harness aggregates.
+Round 2 of the train-1/train-2 lines. Rules: [CONTRACT.md](CONTRACT.md). This line never opened `src/lib/decider/eval-blind*.ts` or `artifacts/parity/blind/**`; blind numbers only as harness aggregates.
 Selection rule: checkpoints = best dev loss of each run; calibration = export.py torch/ORT fit on that run's **dev + dev_ood only** (no blind or held-out feedback). Blind/held-out aggregates are only *reported*; the final promotion decision uses them as the contract's gates.
-Resume state lives in `artifacts/parity/r2-status.json` (command, PID, log, outputs per job).
-
 ## Resume inventory (2026-10-29 ~18:00 local)
 - `t1-r5` finished (2688 steps, 104 min, v7 dev loss 0.930): warm t1-r2, v7 core + v2@0.2, KD b3 v7 labels kd 0.5 T 2. Never exported.
 - `t1-r6s` finished (2500 steps, 73 min, v9 dev loss 0.918): warm t1-r2, v9 core + v2@0.2, KD b3 (v7 labels + 41.9k v9 labels from `v9/core_teacher.jsonl`), safety-neg 0.5 (families `^v3s_|gate|moderation|security|injection|threat|phishing|secret`). Never exported.

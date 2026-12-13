@@ -29,7 +29,7 @@ All 139,677 answers are public so anyone can re-score them:
 | 5. Report | The finalist answers a separate set of 3,272 questions, once, so the final number is not tuned. | `artifacts/parity/pro/di-results.md` |
 | 6. Export | We pack the model into GGUF files that run in llama.cpp, and check they give the same answers. | `scripts/di/gguf_check.py` |
 | 7. Serve | Keel sends a question to Keel-Pro only when the request asks for the `decider-pro-1.0.0` model. | `artifacts/parity/pro/SERVE.md` |
-| 8. Publish | Model card and upload kit are ready. Nothing goes public without your OK. | `hf/keel-pro/`, `RELEASE_CHECKLIST.md` |
+| 8. Publish | Weights, GGUF builds and DI predictions are public on Hugging Face under Apache-2.0. | `hf/keel-pro/`, `RELEASING.md` |
 
 ## How Keel-Pro answers a question
 

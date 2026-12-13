@@ -1,5 +1,11 @@
 # Open-source release audit (oss-prep)
 
+> **Status 2026-12-13.** This is the pre-release snapshot. Since then the platform scaffolding (M5), the
+> internal feed (M2), local paths (M3, M4) and the internal working notes were removed, and
+> `artifacts/parity/CONTRACT.md` was rewritten as the public evaluation protocol. Re-run of
+> `node scripts/oss-audit.mjs --fail-on medium` on the current tree: high 0, medium 0, low 20 (all synthetic
+> eval/training fixtures or test addresses).
+
 Date: 2026-10-29. Scope: working tree (tracked + untracked-not-ignored files, i.e. what would ship)
 and full git history (`git log -p --all`: 2 commits on `main`, no tags, no stashes, one author
 identity — a GitHub noreply address). Scanner: `scripts/oss-audit.mjs` (repeatable; exits non-zero

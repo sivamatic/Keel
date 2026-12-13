@@ -17,7 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-WORK = Path(os.environ.get("KEELWORK", "$KEEL_WORK"))
+WORK = Path(os.environ.get("KEEL_WORK") or os.environ.get("KEELWORK") or "work")
 KIT = WORK / "decision-index"
 PY = KIT / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 RESULTS_MD = REPO / "artifacts/parity/pro/di-results.md"

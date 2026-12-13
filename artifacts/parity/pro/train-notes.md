@@ -1,7 +1,7 @@
 # Keel-Pro training notes
 
 One lever per iteration. Every number is a real run on the dev sample (`EVAL.md`), recorded in `di-results.md`.
-Stop rule (HANDOFF.md): dev ≥ 62 with the CI lower bound above 60.7, or two iterations without a gain.
+Stop rule: dev ≥ 62 with the CI lower bound above 60.7, or two iterations without a gain.
 
 ## Setup shared by all iterations
 

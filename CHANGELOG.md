@@ -20,6 +20,14 @@ package major version.
   Keel-Pro is not submitted, 62.73 would be about #99 of 346 on the public index, and Keel-Pro was trained on train
   splits of datasets behind 24 of the 37 index benchmarks in DI's format.
 - New social preview card that leads with openness instead of a ranking claim.
+
+### Changed
+- Removed internal working notes from the repository (build plan, release checklist, docs progress notes, the
+  Keel-Pro handoff and job status files). `artifacts/parity/CONTRACT.md` is now the public evaluation protocol, and
+  `RELEASING.md` documents the release steps.
+- Training and DI scripts read their work directory from `KEEL_WORK` (default `./work`) instead of a hard-coded
+  local path. Added `artifacts/README.md` as an index of the reports.
+
 ## [3.0.0] — 2026-11-15
 
 First public, open-source release.

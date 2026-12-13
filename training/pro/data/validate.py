@@ -17,7 +17,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 from common import render_prompt  # noqa: E402
 
-KIT_BUILD = Path(r"$KEEL_WORK\decision-index\decision_index\suite\build")
+KIT_BUILD = Path(os.path.join(os.environ.get("KEEL_WORK", "work"), "decision-index/decision_index/suite/build"))
 
 # benchmark -> (state shape, criteria key regex, instruction source)
 # state shape: "str" | "empty-str" | "{}" | tuple of required dict keys
@@ -57,7 +57,7 @@ EXPECT = {
 def kit_text():
     files = sorted(KIT_BUILD.glob("*.py"))
     # 56 PhishNChips: the kit loads its nine questions from jev-phishing-bench/run_jev.py (adapters_added.phishnchips)
-    jev = Path(os.environ.get("DI_WORK", r"$KEEL_WORK\di-work")) / "artifacts/benchmark-suite/raw/repos/jev-phishing-bench/run_jev.py"
+    jev = Path(os.environ.get("DI_WORK", os.path.join(os.environ.get("KEEL_WORK", "work"), "di-work"))) / "artifacts/benchmark-suite/raw/repos/jev-phishing-bench/run_jev.py"
     if jev.exists():
         files.append(jev)
     src = "\n".join(p.read_text(encoding="utf-8") for p in files)
@@ -99,7 +99,7 @@ def state_ok(spec, st):
 
 
 def main():
-    path = Path(next((a for a in sys.argv[1:] if not a.startswith("--")), r"$KEEL_WORK\pro\data\train.jsonl.gz"))
+    path = Path(next((a for a in sys.argv[1:] if not a.startswith("--")), os.path.join(os.environ.get("KEEL_WORK", "work"), "pro/data/train.jsonl.gz")))
     show = int(sys.argv[sys.argv.index("--show") + 1]) if "--show" in sys.argv else 3
     by = collections.defaultdict(list)
     with gzip.open(path, "rt", encoding="utf-8") as f:

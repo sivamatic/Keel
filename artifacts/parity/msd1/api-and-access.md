@@ -25,7 +25,7 @@ Known limitations (vendor): wording/order sensitivity, calibration strongest on 
 
 ## 2. API
 
-MSD1 uses the **System One wire** — the same request/response shape as TypeSafe Jev and Keel (`KEEL_PLAN.md` §3). The Learn page says so explicitly: "The request pattern is similar to a system-one API".
+MSD1 uses the **System One wire** — the same request/response shape as TypeSafe Jev and Keel ([API reference](../../../docs/api-reference.md)). The Learn page says so explicitly: "The request pattern is similar to a system-one API".
 
 ### Endpoints and auth
 

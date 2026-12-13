@@ -48,6 +48,9 @@ artifacts/parity/tokens/report-t*.json
 artifacts/parity/t1-*.json
 artifacts/parity/t2-*.json
 artifacts/parity/oss-audit.json
+# Local job status written by scripts/di/di_status.py
+artifacts/parity/pro/status.json
+artifacts/parity/r2-status.json
 
 # ---- Hugging Face staging: the weights are copied in at upload time only ----
 hf/**/*.onnx

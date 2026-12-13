@@ -7,6 +7,7 @@ rows. Exclusions and edition read-time skips are applied, so every sampled row i
 
 usage: python scripts/di/make_samples.py [--suite-dir $KEEL_WORK/decision-index/suite-0.3]
 """
+import os
 import argparse
 import collections
 import gzip
@@ -19,8 +20,8 @@ from decision_index.suite.io import Suite, dumps
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--suite-dir", default="$KEEL_WORK/decision-index/suite-0.3")
-    ap.add_argument("--out-dir", default="$KEEL_WORK/di-samples")
+    ap.add_argument("--suite-dir", default=os.path.join(os.environ.get("KEEL_WORK", "work"), "decision-index/suite-0.3"))
+    ap.add_argument("--out-dir", default=os.path.join(os.environ.get("KEEL_WORK", "work"), "di-samples"))
     ap.add_argument("--dev", type=int, default=40)
     ap.add_argument("--report", type=int, default=80)
     ap.add_argument("--seed", type=int, default=20261030)

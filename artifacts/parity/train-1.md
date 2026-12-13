@@ -1,6 +1,6 @@
 # train-1 lab notebook (xd6 13M student line)
 
-Rules: CONTRACT.md. I never open `eval-blind*.ts` or `artifacts/parity/blind/**`; blind results only via `scoreboard.md` aggregates.
+Rules: [CONTRACT.md](CONTRACT.md). This line never opened `eval-blind*.ts` or `artifacts/parity/blind/**`; blind results only via `scoreboard.md` aggregates.
 Held-out suites (holdout-20, holdout-b-20, open-60) are used only to *report*, never to select hyper-parameters, temperatures, or blends.
 
 ## Trainer changes (round 0, 2026-10-28)
