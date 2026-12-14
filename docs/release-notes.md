@@ -1,5 +1,19 @@
 # Release notes
 
+## Keel 3.1.0 (2026-12-14)
+
+No model changed: `decider-3.0.0` (Keel-Lite) and `decider-pro-1.0.0` (Keel-Pro) answer exactly as in 3.0.0, and every
+existing alias resolves as before.
+
+- **`decider-upstream`.** Set `KEEL_UPSTREAM_URL` to any System One server, for example karpo-decision, and call the
+  `decider-upstream` pin. Requests go through Keel's key, switch and rate limit. Loopback only unless
+  `KEEL_UPSTREAM_ALLOW_REMOTE=1`. See [Upstream backend](upstream.md).
+- **MCP with no clone.** The image now contains the MCP server (version 1.1.0), which derives the key itself on
+  loopback: `docker exec -i keel node mcp/keel-mcp-server.mjs`. See [Integrations](integrations.md).
+- **Unseen-domain benchmark.** 144 cases over 12 fictional rulebooks with every model's predictions committed.
+  Keel-Pro 85.4% and karpo-decision-9B 84.7% are a tie; Keel-Lite is 30.6%, below chance (34.9%), because it is not
+  built to read rulebooks. See [Unseen-domain benchmark](unseen-bench.md) and the [Postmortem](postmortem.md).
+
 ## Keel 3.0.0 (2026-11-15, first public release)
 
 > Keel-3 (`decider-3.0.0`, training run `t1-r11`) was promoted to `models/keel-3` on 2026-10-30 and is the default. This release also adds **Keel-Pro** (`decider-pro-1.0.0`, 62.73 on the full Decision Index public 0.3 suite; see [Keel-Pro](keel-pro.md)). The full list of changes is in `CHANGELOG.md`.

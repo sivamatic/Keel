@@ -1,6 +1,6 @@
 {
   "name": "keel-decider",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Keel: an open-weight, local System One decision model (choice, score, yes/no) for coding agents. Jev- and Microsoft-Decision-1-compatible wire, ~13M-param ONNX cross-encoder, no network on the decision path.",
   "license": "Apache-2.0",
   "repository": {
