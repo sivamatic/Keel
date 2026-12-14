@@ -10,23 +10,28 @@ import random
 import sys
 from pathlib import Path
 
-KIT = Path(os.environ.get("DI_KIT", os.path.join(os.environ.get("KEEL_WORK", "work"), "decision-index")))
+WORK = Path(os.environ.get("KEEL_WORK", "work"))
+KIT = Path(os.environ.get("DI_KIT", WORK / "decision-index"))
 if str(KIT) not in sys.path:
     sys.path.insert(0, str(KIT))
 
-RAW = Path(os.environ.get("KEEL_PRO_RAW", os.path.join(os.environ.get("KEEL_WORK", "work"), "pro/raw")))
-OUT = Path(os.environ.get("KEEL_PRO_DATA", os.path.join(os.environ.get("KEEL_WORK", "work"), "pro/data")))
+RAW = Path(os.environ.get("KEEL_PRO_RAW", WORK / "pro/raw"))
+OUT = Path(os.environ.get("KEEL_PRO_DATA", WORK / "pro/data"))
 
-# Paths the generators must never read (contract Phase 3 / task rule 2). Checked by guard().
+# Paths the generators must never read (held-out DI suite and samples). Checked by guard().
+_SUITE = WORK / "di-work/artifacts/benchmark-suite"
 FORBIDDEN = [
-    r"$KEEL_WORK\di-work\artifacts\benchmark-suite\requests",
-    r"$KEEL_WORK\di-work\artifacts\benchmark-suite\release-",
-    r"$KEEL_WORK\di-work\artifacts\benchmark-suite\normalized",
-    r"$KEEL_WORK\di-work\artifacts\benchmark-suite\selected-rows",
-    r"$KEEL_WORK\di-work\artifacts\benchmark-suite\added-rows",
-    r"$KEEL_WORK\di-work\artifacts\benchmark-suite\gsm8k-rows",
-    r"$KEEL_WORK\di-samples",
-    r"$KEEL_WORK\decision-index\suite-",
+    str(p.resolve()).lower()
+    for p in (
+        _SUITE / "requests",
+        _SUITE / "release-",
+        _SUITE / "normalized",
+        _SUITE / "selected-rows",
+        _SUITE / "added-rows",
+        _SUITE / "gsm8k-rows",
+        WORK / "di-samples",
+        KIT / "suite-",
+    )
 ]
 
 
