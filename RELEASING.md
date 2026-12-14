@@ -36,3 +36,7 @@ asset or on Hugging Face and is fetched with `npm run model:fetch`.
 3. Hugging Face: review the model cards in `hf/` and `hf/keel-pro/`, then run the upload scripts
    (`hf/upload.ps1`, `hf/keel-pro/upload.ps1`). Include `LICENSE`, `NOTICE` and `SHA256SUMS`.
 4. Container images are built by `.github/workflows/containers.yml` on tags.
+5. MCP server (only when `mcp/` changed): bump `version` in `mcp/package.json` and both `version` fields in
+   `server.json`, merge, then push a tag `mcp-vX.Y.Z`. `.github/workflows/publish-mcp.yml` publishes
+   `keel-decider-mcp` to npm with provenance (needs the `NPM_TOKEN` repository secret) and lists it in the MCP Registry
+   through GitHub OIDC.

@@ -41,6 +41,19 @@ Server environment variables:
 | `KEEL_TOKEN` | derived locally | The key. If unset and `KEEL_URL` is loopback, the server derives it like `npm run keel:token`. |
 | `KEEL_TIMEOUT_MS` | `15000` | Per-request timeout |
 
+### No clone: run the MCP server with npx
+
+The server is also published to npm as [`keel-decider-mcp`](https://www.npmjs.com/package/keel-decider-mcp) and listed
+in the [MCP Registry](https://registry.modelcontextprotocol.io/) as `io.github.sivamatic/keel`. With Keel running
+anywhere you can reach (a clone or the container below), point any client at:
+
+```json
+{ "command": "npx", "args": ["-y", "keel-decider-mcp"], "env": { "KEEL_TOKEN": "<your key>" } }
+```
+
+On the machine where Keel runs from a clone you can leave `KEEL_TOKEN` out; the server reads `~/.keel/secret`. It
+never creates that file.
+
 ### No clone: run the MCP server from the container
 
 Images from release 3.1 on include the MCP server and its dependencies. Inside the container the server derives the

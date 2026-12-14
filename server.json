@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sivamatic/keel",
+  "title": "Keel",
+  "description": "Local typed decisions for agents: route, rate or gate with calibrated probabilities.",
+  "repository": {
+    "url": "https://github.com/sivamatic/Keel",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "websiteUrl": "https://github.com/sivamatic/Keel",
+  "version": "1.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "keel-decider-mcp",
+      "version": "1.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "KEEL_URL",
+          "description": "Where your Keel server runs (default http://localhost:8080)",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "KEEL_TOKEN",
+          "description": "Your Keel key (npm run -s keel:token). Optional on loopback: derived from ~/.keel/secret.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

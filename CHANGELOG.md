@@ -7,6 +7,15 @@ package major version.
 
 ## [Unreleased]
 
+### Added
+- The MCP server is packaged on its own as `keel-decider-mcp` (`mcp/package.json`, `mcp/README.md`) with a
+  `server.json` for the MCP Registry (`io.github.sivamatic/keel`). `.github/workflows/publish-mcp.yml` publishes both
+  on an `mcp-v*` tag.
+
+### Changed
+- The MCP server derives the local key with `mcp/local-key.mjs` instead of importing `auth.server.ts`, so it runs from
+  npm. The derivation is read-only and is checked against `copilotKey()` in `src/lib/decider/mcp-key.test.ts`.
+
 ## [3.1.0] — 2026-12-14
 
 ### Added

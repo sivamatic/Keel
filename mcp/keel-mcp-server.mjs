@@ -7,6 +7,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
+import { localKey } from "./local-key.mjs";
 
 const KEEL_URL = (process.env.KEEL_URL || "http://localhost:8080").replace(/\/+$/, "");
 const TIMEOUT_MS = Number(process.env.KEEL_TIMEOUT_MS || 15000);
@@ -20,19 +21,10 @@ function isLoopback(url) {
   }
 }
 
-let tokenPromise;
+let cachedToken;
 function keelToken() {
-  tokenPromise ??= (async () => {
-    if (process.env.KEEL_TOKEN) return process.env.KEEL_TOKEN;
-    if (!isLoopback(KEEL_URL)) return "";
-    try {
-      const auth = await import(new URL("../src/lib/decider/auth.server.ts", import.meta.url).href);
-      return auth.copilotKey() ?? "";
-    } catch {
-      return "";
-    }
-  })();
-  return tokenPromise;
+  cachedToken ??= process.env.KEEL_TOKEN || (isLoopback(KEEL_URL) ? localKey() : "");
+  return cachedToken;
 }
 
 const INSTRUCTIONS = [
@@ -47,7 +39,7 @@ async function keel(path, { method = "GET", body, auth = false } = {}) {
   const headers = { Accept: "application/json" };
   if (body !== undefined) headers["Content-Type"] = "application/json";
   if (auth) {
-    const token = await keelToken();
+    const token = keelToken();
     if (!token) {
       return { ok: false, status: 0, data: { error: { type: "config", message: "KEEL_TOKEN is not set in the MCP server environment, and no local key could be derived." } } };
     }
