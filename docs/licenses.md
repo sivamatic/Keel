@@ -33,6 +33,7 @@ Today the Keel-2 ONNX file ships in the repository and `npm run model:fetch` dow
 | [MoritzLaurer/deberta-v3-base-zeroshot-v2.0-c](https://huggingface.co/MoritzLaurer/deberta-v3-base-zeroshot-v2.0-c) | MIT | Candidate teacher | `-c`: commercially friendly data only (synthetic, MNLI, FEVER-NLI). |
 | [Qwen/Qwen3.5-27B](https://huggingface.co/Qwen/Qwen3.5-27B) | Apache-2.0 | Base of Keel-Pro 27B (QLoRA r32 adapter, it7+; merged for GGUF) | Adapter and GGUF released under Apache-2.0 with Qwen's notice kept. |
 | [Qwen/Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) (and the 4B used for it1–it2) | Apache-2.0 | Base of Keel-Pro (LoRA r32, merged) | Keel-Pro weights are released under Apache-2.0 with Qwen's notice kept. |
+| [karpo-decision](https://github.com/machinepulse-ai/karpo-decision) code and [MachinePulseAI](https://huggingface.co/MachinePulseAI) weights (0.8B, 2B, 9B) | Apache-2.0 (code; check each weight card) | Optional backend behind `decider-upstream`, and a comparison model in the unseen benchmark. Users fetch and run it themselves. | Nothing from karpo-decision is redistributed in this repository except its predictions in `bench/unseen/results/`. |
 
 ## Public datasets
 

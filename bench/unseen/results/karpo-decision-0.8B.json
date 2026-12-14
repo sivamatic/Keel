@@ -1,0 +1,1467 @@
+{
+  "name": "karpo-decision-0.8B",
+  "model": "decider-upstream",
+  "servedAs": [
+    "upstream:karpo-decision"
+  ],
+  "note": "karpo-decision 0.8B checkpoint behind Keel decider-upstream; RTX 5090, SDPA attention",
+  "date": "2026-12-14",
+  "cases": {
+    "file": "bench/unseen/cases.jsonl",
+    "sha256": "605d19359ba0c1df533006c1ac31462a66513518e4596efe7ff1ecf7696e17e9"
+  },
+  "latencyMs": {
+    "median": 32,
+    "p90": 34
+  },
+  "n": 144,
+  "answered": 144,
+  "correct": 84,
+  "accuracy": 58.3,
+  "byKind": {
+    "choice": {
+      "n": 72,
+      "correct": 44,
+      "accuracy": 61.1
+    },
+    "noul": {
+      "n": 48,
+      "correct": 29,
+      "accuracy": 60.4
+    },
+    "score": {
+      "n": 24,
+      "correct": 11,
+      "accuracy": 45.8
+    }
+  },
+  "byDifficulty": {
+    "easy": {
+      "n": 43,
+      "correct": 32,
+      "accuracy": 74.4
+    },
+    "medium": {
+      "n": 58,
+      "correct": 34,
+      "accuracy": 58.6
+    },
+    "hard": {
+      "n": 43,
+      "correct": 18,
+      "accuracy": 41.9
+    }
+  },
+  "byDomain": {
+    "beekeeping": {
+      "n": 12,
+      "correct": 6,
+      "accuracy": 50
+    },
+    "cargo-stowage": {
+      "n": 12,
+      "correct": 7,
+      "accuracy": 58.3
+    },
+    "radio-bandplan": {
+      "n": 12,
+      "correct": 5,
+      "accuracy": 41.7
+    },
+    "library-cataloguing": {
+      "n": 12,
+      "correct": 7,
+      "accuracy": 58.3
+    },
+    "orchard-irrigation": {
+      "n": 12,
+      "correct": 7,
+      "accuracy": 58.3
+    },
+    "rowing-regatta": {
+      "n": 12,
+      "correct": 8,
+      "accuracy": 66.7
+    },
+    "museum-conservation": {
+      "n": 12,
+      "correct": 7,
+      "accuracy": 58.3
+    },
+    "glacier-permits": {
+      "n": 12,
+      "correct": 8,
+      "accuracy": 66.7
+    },
+    "brewing-fermentation": {
+      "n": 12,
+      "correct": 8,
+      "accuracy": 66.7
+    },
+    "railway-signalling": {
+      "n": 12,
+      "correct": 9,
+      "accuracy": 75
+    },
+    "vet-dosing": {
+      "n": 12,
+      "correct": 6,
+      "accuracy": 50
+    },
+    "garden-allocation": {
+      "n": 12,
+      "correct": 6,
+      "accuracy": 50
+    }
+  },
+  "scoreWithin1": 91.7,
+  "scoreMae": 0.678,
+  "ece": 0.143,
+  "brier": 0.464,
+  "predictions": [
+    {
+      "id": "beekeeping-01",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "none",
+      "correct": false,
+      "conf": 0.6939,
+      "brier": 0.99823526
+    },
+    {
+      "id": "beekeeping-02",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "supers_off_treat",
+      "correct": true,
+      "conf": 0.6157000000000001,
+      "brier": 0.2204842199999999
+    },
+    {
+      "id": "beekeeping-03",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "none",
+      "correct": false,
+      "conf": 0.7457,
+      "brier": 1.5889896400000003
+    },
+    {
+      "id": "beekeeping-04",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "supers_off_treat",
+      "correct": false,
+      "conf": 0.6164000000000001,
+      "brier": 1.33724886
+    },
+    {
+      "id": "beekeeping-05",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "days_10",
+      "correct": false,
+      "conf": 0.464,
+      "brier": 0.95220518
+    },
+    {
+      "id": "beekeeping-06",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "compliant",
+      "correct": true,
+      "conf": 0.6652,
+      "brier": 0.21041888
+    },
+    {
+      "id": "beekeeping-07",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.927,
+      "brier": 0.0053289999999999935
+    },
+    {
+      "id": "beekeeping-08",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9432,
+      "brier": 0.0032262400000000004
+    },
+    {
+      "id": "beekeeping-09",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": false,
+      "conf": 0.8741,
+      "brier": 0.76405081
+    },
+    {
+      "id": "beekeeping-10",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9889,
+      "brier": 0.00012321
+    },
+    {
+      "id": "beekeeping-11",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 1,
+      "correct": true,
+      "conf": 0.8293,
+      "brier": 0.04586597999999999,
+      "within1": true,
+      "absError": 0.06999999999999995
+    },
+    {
+      "id": "beekeeping-12",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 1,
+      "correct": false,
+      "conf": 0.6811,
+      "brier": 1.15329194,
+      "within1": true,
+      "absError": 0.96
+    },
+    {
+      "id": "cargo-stowage-01",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "h2",
+      "correct": true,
+      "conf": 0.4077,
+      "brier": 0.48732522000000006
+    },
+    {
+      "id": "cargo-stowage-02",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "d4",
+      "correct": false,
+      "conf": 0.4354,
+      "brier": 0.8344438200000001
+    },
+    {
+      "id": "cargo-stowage-03",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "h4",
+      "correct": false,
+      "conf": 0.5905,
+      "brier": 1.30001402
+    },
+    {
+      "id": "cargo-stowage-04",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "tiers_4",
+      "correct": false,
+      "conf": 0.7163,
+      "brier": 1.09873238
+    },
+    {
+      "id": "cargo-stowage-05",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "hold_ashore",
+      "correct": true,
+      "conf": 0.5378,
+      "brier": 0.30281466
+    },
+    {
+      "id": "cargo-stowage-06",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "deck_or_hold",
+      "correct": true,
+      "conf": 0.9631,
+      "brier": 0.0024260600000000033
+    },
+    {
+      "id": "cargo-stowage-07",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": false,
+      "conf": 0.6024,
+      "brier": 0.36288576000000006
+    },
+    {
+      "id": "cargo-stowage-08",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.6861,
+      "brier": 0.09853320999999997
+    },
+    {
+      "id": "cargo-stowage-09",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": false,
+      "conf": 0.7763,
+      "brier": 0.60264169
+    },
+    {
+      "id": "cargo-stowage-10",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.6508,
+      "brier": 0.12194064
+    },
+    {
+      "id": "cargo-stowage-11",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 0,
+      "correct": true,
+      "conf": 0.9813,
+      "brier": 0.0006325800000000018,
+      "within1": true,
+      "absError": 0.02
+    },
+    {
+      "id": "cargo-stowage-12",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 2,
+      "correct": true,
+      "conf": 0.9829,
+      "brier": 0.0005714600000000002,
+      "within1": true,
+      "absError": 0.020000000000000018
+    },
+    {
+      "id": "radio-bandplan-01",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "cw_only",
+      "correct": true,
+      "conf": 0.3628,
+      "brier": 0.54841928
+    },
+    {
+      "id": "radio-bandplan-02",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "f_7058",
+      "correct": false,
+      "conf": 0.3913,
+      "brier": 0.9492737800000001
+    },
+    {
+      "id": "radio-bandplan-03",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "w100",
+      "correct": false,
+      "conf": 0.3966,
+      "brier": 0.8150882400000001
+    },
+    {
+      "id": "radio-bandplan-04",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "f_7112",
+      "correct": false,
+      "conf": 0.6404,
+      "brier": 1.4053021399999999
+    },
+    {
+      "id": "radio-bandplan-05",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "f_7065",
+      "correct": true,
+      "conf": 0.5769,
+      "brier": 0.25892594
+    },
+    {
+      "id": "radio-bandplan-06",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "f_7051",
+      "correct": true,
+      "conf": 0.4774,
+      "brier": 0.37693135999999994
+    },
+    {
+      "id": "radio-bandplan-07",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": false,
+      "conf": 0.5221,
+      "brier": 0.27258841
+    },
+    {
+      "id": "radio-bandplan-08",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.8929,
+      "brier": 0.011470409999999993
+    },
+    {
+      "id": "radio-bandplan-09",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": false,
+      "conf": 0.875,
+      "brier": 0.765625
+    },
+    {
+      "id": "radio-bandplan-10",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.8946,
+      "brier": 0.01110916000000001
+    },
+    {
+      "id": "radio-bandplan-11",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 1,
+      "correct": false,
+      "conf": 0.5182000000000001,
+      "brier": 1.1057472599999998,
+      "within1": true,
+      "absError": 1.17
+    },
+    {
+      "id": "radio-bandplan-12",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 3,
+      "correct": false,
+      "conf": 0.7023,
+      "brier": 1.1899830599999999,
+      "within1": false,
+      "absError": 1.3900000000000001
+    },
+    {
+      "id": "library-cataloguing-01",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "c200",
+      "correct": true,
+      "conf": 0.4715,
+      "brier": 0.46640413999999997
+    },
+    {
+      "id": "library-cataloguing-02",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "c400",
+      "correct": false,
+      "conf": 0.7701000000000001,
+      "brier": 1.31902772
+    },
+    {
+      "id": "library-cataloguing-03",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "c100",
+      "correct": true,
+      "conf": 0.6751,
+      "brier": 0.18101821999999998
+    },
+    {
+      "id": "library-cataloguing-04",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "d14",
+      "correct": false,
+      "conf": 0.5272,
+      "brier": 1.18361914
+    },
+    {
+      "id": "library-cataloguing-05",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "d14",
+      "correct": true,
+      "conf": 0.8532,
+      "brier": 0.04076778000000002
+    },
+    {
+      "id": "library-cataloguing-06",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "not_loanable",
+      "correct": true,
+      "conf": 0.7626000000000001,
+      "brier": 0.09342101999999998
+    },
+    {
+      "id": "library-cataloguing-07",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.5494,
+      "brier": 0.20304036
+    },
+    {
+      "id": "library-cataloguing-08",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": false,
+      "conf": 0.5092,
+      "brier": 0.25928464
+    },
+    {
+      "id": "library-cataloguing-09",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": false,
+      "conf": 0.5266,
+      "brier": 0.27730755999999995
+    },
+    {
+      "id": "library-cataloguing-10",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9958,
+      "brier": 0.000017639999999999997
+    },
+    {
+      "id": "library-cataloguing-11",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 1,
+      "correct": true,
+      "conf": 0.7787,
+      "brier": 0.09000434000000002,
+      "within1": true,
+      "absError": 0.18000000000000005
+    },
+    {
+      "id": "library-cataloguing-12",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 1,
+      "correct": false,
+      "conf": 0.5888,
+      "brier": 0.70050848,
+      "within1": true,
+      "absError": 0.6
+    },
+    {
+      "id": "orchard-irrigation-01",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "mm_23",
+      "correct": true,
+      "conf": 0.4369,
+      "brier": 0.4902891599999999
+    },
+    {
+      "id": "orchard-irrigation-02",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "wait",
+      "correct": true,
+      "conf": 0.7023,
+      "brier": 0.16436318
+    },
+    {
+      "id": "orchard-irrigation-03",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "mm_25",
+      "correct": true,
+      "conf": 0.4258,
+      "brier": 0.46625894000000007
+    },
+    {
+      "id": "orchard-irrigation-04",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "skip_roster",
+      "correct": false,
+      "conf": 0.6792,
+      "brier": 1.2659333000000002
+    },
+    {
+      "id": "orchard-irrigation-05",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "frost_protection_only",
+      "correct": true,
+      "conf": 0.7423000000000001,
+      "brier": 0.09325027999999998
+    },
+    {
+      "id": "orchard-irrigation-06",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "t_1930",
+      "correct": false,
+      "conf": 0.5443,
+      "brier": 0.99660958
+    },
+    {
+      "id": "orchard-irrigation-07",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": false,
+      "conf": 0.625,
+      "brier": 0.390625
+    },
+    {
+      "id": "orchard-irrigation-08",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.6009,
+      "brier": 0.15928081
+    },
+    {
+      "id": "orchard-irrigation-09",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.6863,
+      "brier": 0.09840768999999999
+    },
+    {
+      "id": "orchard-irrigation-10",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.5975,
+      "brier": 0.16200624999999996
+    },
+    {
+      "id": "orchard-irrigation-11",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 3,
+      "correct": false,
+      "conf": 0.6073,
+      "brier": 0.8669582,
+      "within1": true,
+      "absError": 0.5
+    },
+    {
+      "id": "orchard-irrigation-12",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 2,
+      "correct": false,
+      "conf": 0.488,
+      "brier": 0.86155014,
+      "within1": true,
+      "absError": 1.1
+    },
+    {
+      "id": "rowing-regatta-01",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "j18",
+      "correct": true,
+      "conf": 0.4673,
+      "brier": 0.39459029999999995
+    },
+    {
+      "id": "rowing-regatta-02",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "masters_b",
+      "correct": true,
+      "conf": 0.3929,
+      "brier": 0.49556345999999996
+    },
+    {
+      "id": "rowing-regatta-03",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "masters_d",
+      "correct": false,
+      "conf": 0.37460000000000004,
+      "brier": 0.8231790400000002
+    },
+    {
+      "id": "rowing-regatta-04",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "lane_4",
+      "correct": true,
+      "conf": 0.7922,
+      "brier": 0.06227289999999999
+    },
+    {
+      "id": "rowing-regatta-05",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "cannot_race",
+      "correct": false,
+      "conf": 0.6349,
+      "brier": 1.0945726599999999
+    },
+    {
+      "id": "rowing-regatta-06",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "crew_lyle",
+      "correct": false,
+      "conf": 0.5176,
+      "brier": 0.6738915199999999
+    },
+    {
+      "id": "rowing-regatta-07",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9925,
+      "brier": 0.00005624999999999927
+    },
+    {
+      "id": "rowing-regatta-08",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9483,
+      "brier": 0.0026728899999999968
+    },
+    {
+      "id": "rowing-regatta-09",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9607,
+      "brier": 0.0015444900000000001
+    },
+    {
+      "id": "rowing-regatta-10",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": false,
+      "conf": 0.6952,
+      "brier": 0.4833030400000001
+    },
+    {
+      "id": "rowing-regatta-11",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 1,
+      "correct": true,
+      "conf": 0.42500000000000004,
+      "brier": 0.44555965999999997,
+      "within1": true,
+      "absError": 0.51
+    },
+    {
+      "id": "rowing-regatta-12",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 2,
+      "correct": true,
+      "conf": 0.6221,
+      "brier": 0.21017493999999998,
+      "within1": true,
+      "absError": 0.10000000000000009
+    },
+    {
+      "id": "museum-conservation-01",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "lux_50",
+      "correct": true,
+      "conf": 0.9946,
+      "brier": 0.000048299999999999575
+    },
+    {
+      "id": "museum-conservation-02",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "rh_35",
+      "correct": true,
+      "conf": 0.6808,
+      "brier": 0.16860384000000003
+    },
+    {
+      "id": "museum-conservation-03",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "lux_200",
+      "correct": false,
+      "conf": 0.5071,
+      "brier": 0.61347062
+    },
+    {
+      "id": "museum-conservation-04",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "adjust_rh",
+      "correct": false,
+      "conf": 0.3676,
+      "brier": 0.8292687
+    },
+    {
+      "id": "museum-conservation-05",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "d150",
+      "correct": true,
+      "conf": 0.5,
+      "brier": 0.34619382
+    },
+    {
+      "id": "museum-conservation-06",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "swing_only",
+      "correct": true,
+      "conf": 0.3785,
+      "brier": 0.5161935
+    },
+    {
+      "id": "museum-conservation-07",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.7442,
+      "brier": 0.06543364000000002
+    },
+    {
+      "id": "museum-conservation-08",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.7264999999999999,
+      "brier": 0.07480225000000001
+    },
+    {
+      "id": "museum-conservation-09",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": false,
+      "conf": 0.505,
+      "brier": 0.255025
+    },
+    {
+      "id": "museum-conservation-10",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.748,
+      "brier": 0.063504
+    },
+    {
+      "id": "museum-conservation-11",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 2,
+      "correct": false,
+      "conf": 0.3834000000000001,
+      "brier": 0.91269608,
+      "within1": true,
+      "absError": 0.6499999999999999
+    },
+    {
+      "id": "museum-conservation-12",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 2,
+      "correct": false,
+      "conf": 0.4924,
+      "brier": 0.68024722,
+      "within1": true,
+      "absError": 0.9100000000000001
+    },
+    {
+      "id": "glacier-permits-01",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "independent",
+      "correct": true,
+      "conf": 0.9956,
+      "brier": 0.000027979999999999647
+    },
+    {
+      "id": "glacier-permits-02",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "guides_2",
+      "correct": true,
+      "conf": 0.582,
+      "brier": 0.26342762000000003
+    },
+    {
+      "id": "glacier-permits-03",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "guides_3",
+      "correct": true,
+      "conf": 0.7922,
+      "brier": 0.06578376
+    },
+    {
+      "id": "glacier-permits-04",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "independent",
+      "correct": false,
+      "conf": 0.8594,
+      "brier": 1.7105404200000003
+    },
+    {
+      "id": "glacier-permits-05",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "cr_120",
+      "correct": true,
+      "conf": 0.44,
+      "brier": 0.47352536000000006
+    },
+    {
+      "id": "glacier-permits-06",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "independent",
+      "correct": false,
+      "conf": 0.6429,
+      "brier": 1.39479642
+    },
+    {
+      "id": "glacier-permits-07",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.8712,
+      "brier": 0.01658944
+    },
+    {
+      "id": "glacier-permits-08",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": false,
+      "conf": 0.8189,
+      "brier": 0.6705972099999999
+    },
+    {
+      "id": "glacier-permits-09",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9356,
+      "brier": 0.00414736
+    },
+    {
+      "id": "glacier-permits-10",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.6141,
+      "brier": 0.14891881
+    },
+    {
+      "id": "glacier-permits-11",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 1,
+      "correct": true,
+      "conf": 0.4936,
+      "brier": 0.37362599999999996,
+      "within1": true,
+      "absError": 0.30000000000000004
+    },
+    {
+      "id": "glacier-permits-12",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 1,
+      "correct": false,
+      "conf": 0.6692,
+      "brier": 1.25667866,
+      "within1": true,
+      "absError": 1.16
+    },
+    {
+      "id": "brewing-fermentation-01",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "c10",
+      "correct": true,
+      "conf": 0.5053,
+      "brier": 0.43684326000000007
+    },
+    {
+      "id": "brewing-fermentation-02",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "b180",
+      "correct": true,
+      "conf": 0.406,
+      "brier": 0.51186434
+    },
+    {
+      "id": "brewing-fermentation-03",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "b140",
+      "correct": false,
+      "conf": 0.3758,
+      "brier": 0.6887660999999999
+    },
+    {
+      "id": "brewing-fermentation-04",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "start_diacetyl_rest",
+      "correct": true,
+      "conf": 0.543,
+      "brier": 0.29476178
+    },
+    {
+      "id": "brewing-fermentation-05",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "package",
+      "correct": true,
+      "conf": 0.4699,
+      "brier": 0.41381522000000004
+    },
+    {
+      "id": "brewing-fermentation-06",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "quarantine",
+      "correct": true,
+      "conf": 0.7341000000000001,
+      "brier": 0.12985971999999996
+    },
+    {
+      "id": "brewing-fermentation-07",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9506,
+      "brier": 0.00244036
+    },
+    {
+      "id": "brewing-fermentation-08",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": false,
+      "conf": 0.5465,
+      "brier": 0.29866224999999996
+    },
+    {
+      "id": "brewing-fermentation-09",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": false,
+      "conf": 0.605,
+      "brier": 0.366025
+    },
+    {
+      "id": "brewing-fermentation-10",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.8178,
+      "brier": 0.03319684
+    },
+    {
+      "id": "brewing-fermentation-11",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 2,
+      "correct": true,
+      "conf": 0.4631,
+      "brier": 0.4084307399999999,
+      "within1": true,
+      "absError": 0.040000000000000036
+    },
+    {
+      "id": "brewing-fermentation-12",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 2,
+      "correct": false,
+      "conf": 0.3889,
+      "brier": 1.16292894,
+      "within1": false,
+      "absError": 1.97
+    },
+    {
+      "id": "railway-signalling-01",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "single_yellow",
+      "correct": true,
+      "conf": 0.8646,
+      "brier": 0.026709199999999992
+    },
+    {
+      "id": "railway-signalling-02",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "stop_and_contact_signaller",
+      "correct": true,
+      "conf": 0.5355,
+      "brier": 0.34711982
+    },
+    {
+      "id": "railway-signalling-03",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "kmh_15",
+      "correct": true,
+      "conf": 0.4818,
+      "brier": 0.3817815
+    },
+    {
+      "id": "railway-signalling-04",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "kmh_40",
+      "correct": true,
+      "conf": 0.9723,
+      "brier": 0.001157059999999997
+    },
+    {
+      "id": "railway-signalling-05",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "wait_for_correct_token",
+      "correct": true,
+      "conf": 0.9739,
+      "brier": 0.0009497000000000007
+    },
+    {
+      "id": "railway-signalling-06",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "post_distant_lookout",
+      "correct": true,
+      "conf": 0.9109,
+      "brier": 0.013448339999999993
+    },
+    {
+      "id": "railway-signalling-07",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.696,
+      "brier": 0.092416
+    },
+    {
+      "id": "railway-signalling-08",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.7018,
+      "brier": 0.08892324000000001
+    },
+    {
+      "id": "railway-signalling-09",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": false,
+      "conf": 0.726,
+      "brier": 0.527076
+    },
+    {
+      "id": "railway-signalling-10",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": false,
+      "conf": 0.7412000000000001,
+      "brier": 0.5493774400000001
+    },
+    {
+      "id": "railway-signalling-11",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 2,
+      "correct": false,
+      "conf": 0.8476,
+      "brier": 1.5211664,
+      "within1": true,
+      "absError": 0.8999999999999999
+    },
+    {
+      "id": "railway-signalling-12",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 3,
+      "correct": true,
+      "conf": 0.8038,
+      "brier": 0.05263394000000002,
+      "within1": true,
+      "absError": 0.3500000000000001
+    },
+    {
+      "id": "vet-dosing-01",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "mg_200",
+      "correct": false,
+      "conf": 0.4078,
+      "brier": 0.91252506
+    },
+    {
+      "id": "vet-dosing-02",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "mg40_q24h",
+      "correct": true,
+      "conf": 0.5868,
+      "brier": 0.2527932
+    },
+    {
+      "id": "vet-dosing-03",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "mg_240",
+      "correct": true,
+      "conf": 0.4702,
+      "brier": 0.40287854
+    },
+    {
+      "id": "vet-dosing-04",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "mg_1000",
+      "correct": true,
+      "conf": 0.6518,
+      "brier": 0.16428495999999998
+    },
+    {
+      "id": "vet-dosing-05",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "do_not_give",
+      "correct": true,
+      "conf": 0.9856,
+      "brier": 0.00037601999999999905
+    },
+    {
+      "id": "vet-dosing-06",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "one_200_two_50",
+      "correct": false,
+      "conf": 0.501,
+      "brier": 0.7584394999999999
+    },
+    {
+      "id": "vet-dosing-07",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": false,
+      "conf": 0.9724,
+      "brier": 0.94556176
+    },
+    {
+      "id": "vet-dosing-08",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9999,
+      "brier": 1e-8
+    },
+    {
+      "id": "vet-dosing-09",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": false,
+      "conf": 0.7799,
+      "brier": 0.6082440100000001
+    },
+    {
+      "id": "vet-dosing-10",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": false,
+      "conf": 0.5127999999999999,
+      "brier": 0.2629638399999999
+    },
+    {
+      "id": "vet-dosing-11",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 1,
+      "correct": false,
+      "conf": 0.5577,
+      "brier": 0.6406529400000001,
+      "within1": true,
+      "absError": 0.59
+    },
+    {
+      "id": "vet-dosing-12",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 2,
+      "correct": true,
+      "conf": 0.751,
+      "brier": 0.1042515,
+      "within1": true,
+      "absError": 0.30000000000000004
+    },
+    {
+      "id": "garden-allocation-01",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "standard",
+      "correct": true,
+      "conf": 0.5685,
+      "brier": 0.36444902
+    },
+    {
+      "id": "garden-allocation-02",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "applicant_b",
+      "correct": true,
+      "conf": 0.5627000000000001,
+      "brier": 0.29405894
+    },
+    {
+      "id": "garden-allocation-03",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "applicant_c",
+      "correct": false,
+      "conf": 0.478,
+      "brier": 1.07526008
+    },
+    {
+      "id": "garden-allocation-04",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "fee_30",
+      "correct": false,
+      "conf": 0.6636,
+      "brier": 1.3432928599999998
+    },
+    {
+      "id": "garden-allocation-05",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "warning_letter",
+      "correct": false,
+      "conf": 0.5402,
+      "brier": 0.8005056799999999
+    },
+    {
+      "id": "garden-allocation-06",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": "applicant_b",
+      "correct": false,
+      "conf": 0.4396,
+      "brier": 0.5564667000000001
+    },
+    {
+      "id": "garden-allocation-07",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.6191,
+      "brier": 0.14508481
+    },
+    {
+      "id": "garden-allocation-08",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.5862,
+      "brier": 0.17123043999999996
+    },
+    {
+      "id": "garden-allocation-09",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": false,
+      "conf": 0.5439,
+      "brier": 0.29582721000000006
+    },
+    {
+      "id": "garden-allocation-10",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9982,
+      "brier": 0.000003240000000000086
+    },
+    {
+      "id": "garden-allocation-11",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 1,
+      "correct": false,
+      "conf": 0.4448,
+      "brier": 1.2147013399999997,
+      "within1": true,
+      "absError": 1.57
+    },
+    {
+      "id": "garden-allocation-12",
+      "served": "upstream:karpo-decision",
+      "ok": true,
+      "pred": 3,
+      "correct": true,
+      "conf": 0.4226,
+      "brier": 0.48065926000000003,
+      "within1": true,
+      "absError": 0.8999999999999999
+    }
+  ]
+}

@@ -26,6 +26,7 @@ const PAGES = [
   ["quickstart", "Quickstart"],
   ["integrations", "Integrations"],
   ["deployment", "Deploy"],
+  ["upstream", "Upstream backend"],
   ["concepts", "Concepts"],
   ["use-cases", "50 use cases"],
   ["api-reference", "API reference"],
@@ -37,6 +38,8 @@ const PAGES = [
   ["why-keel", "Why Keel"],
   ["model-card", "Model card"],
   ["keel-pro", "Keel-Pro story"],
+  ["unseen-bench", "Unseen benchmark"],
+  ["postmortem", "Postmortem"],
   ["architecture", "Architecture"],
   ["design-doc", "Design doc"],
   ["training-guide", "Training guide"],
@@ -45,9 +48,9 @@ const PAGES = [
   ["press", "Press kit"],
 ];
 const GROUPS = [
-  ["Get started", ["index", "quickstart", "integrations", "deployment", "concepts", "use-cases"]],
+  ["Get started", ["index", "quickstart", "integrations", "deployment", "upstream", "concepts", "use-cases"]],
   ["Reference", ["api-reference", "help-guide", "faq"]],
-  ["Evidence", ["benchmarks", "token-savings", "comparison", "why-keel", "model-card", "keel-pro"]],
+  ["Evidence", ["benchmarks", "token-savings", "comparison", "why-keel", "model-card", "keel-pro", "unseen-bench", "postmortem"]],
   ["Internals", ["architecture", "design-doc", "training-guide", "release-notes", "licenses", "press"]],
 ];
 

@@ -1,0 +1,1467 @@
+{
+  "name": "keel-pro-1.0.0",
+  "model": "decider-pro-1.0.0",
+  "servedAs": [
+    "decider-pro-1.0.0"
+  ],
+  "note": "Keel-Pro soup78 (Qwen3.5-27B 4-bit NF4 + LoRA), sidecar behind Keel; RTX 5090",
+  "date": "2026-12-14",
+  "cases": {
+    "file": "bench/unseen/cases.jsonl",
+    "sha256": "605d19359ba0c1df533006c1ac31462a66513518e4596efe7ff1ecf7696e17e9"
+  },
+  "latencyMs": {
+    "median": 323,
+    "p90": 384
+  },
+  "n": 144,
+  "answered": 144,
+  "correct": 123,
+  "accuracy": 85.4,
+  "byKind": {
+    "choice": {
+      "n": 72,
+      "correct": 61,
+      "accuracy": 84.7
+    },
+    "noul": {
+      "n": 48,
+      "correct": 45,
+      "accuracy": 93.8
+    },
+    "score": {
+      "n": 24,
+      "correct": 17,
+      "accuracy": 70.8
+    }
+  },
+  "byDifficulty": {
+    "easy": {
+      "n": 43,
+      "correct": 41,
+      "accuracy": 95.3
+    },
+    "medium": {
+      "n": 58,
+      "correct": 48,
+      "accuracy": 82.8
+    },
+    "hard": {
+      "n": 43,
+      "correct": 34,
+      "accuracy": 79.1
+    }
+  },
+  "byDomain": {
+    "beekeeping": {
+      "n": 12,
+      "correct": 12,
+      "accuracy": 100
+    },
+    "cargo-stowage": {
+      "n": 12,
+      "correct": 8,
+      "accuracy": 66.7
+    },
+    "radio-bandplan": {
+      "n": 12,
+      "correct": 10,
+      "accuracy": 83.3
+    },
+    "library-cataloguing": {
+      "n": 12,
+      "correct": 10,
+      "accuracy": 83.3
+    },
+    "orchard-irrigation": {
+      "n": 12,
+      "correct": 11,
+      "accuracy": 91.7
+    },
+    "rowing-regatta": {
+      "n": 12,
+      "correct": 10,
+      "accuracy": 83.3
+    },
+    "museum-conservation": {
+      "n": 12,
+      "correct": 11,
+      "accuracy": 91.7
+    },
+    "glacier-permits": {
+      "n": 12,
+      "correct": 9,
+      "accuracy": 75
+    },
+    "brewing-fermentation": {
+      "n": 12,
+      "correct": 8,
+      "accuracy": 66.7
+    },
+    "railway-signalling": {
+      "n": 12,
+      "correct": 12,
+      "accuracy": 100
+    },
+    "vet-dosing": {
+      "n": 12,
+      "correct": 12,
+      "accuracy": 100
+    },
+    "garden-allocation": {
+      "n": 12,
+      "correct": 10,
+      "accuracy": 83.3
+    }
+  },
+  "scoreWithin1": 100,
+  "scoreMae": 0.306,
+  "ece": 0.076,
+  "brier": 0.199,
+  "predictions": [
+    {
+      "id": "beekeeping-01",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "split",
+      "correct": true,
+      "conf": 0.9996,
+      "brier": 3.1999999999996475e-7
+    },
+    {
+      "id": "beekeeping-02",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "supers_off_treat",
+      "correct": true,
+      "conf": 0.9989,
+      "brier": 0.0000020399999999999775
+    },
+    {
+      "id": "beekeeping-03",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "feed",
+      "correct": true,
+      "conf": 0.9069,
+      "brier": 0.012885059999999993
+    },
+    {
+      "id": "beekeeping-04",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "requeen",
+      "correct": true,
+      "conf": 0.9857,
+      "brier": 0.0003351399999999994
+    },
+    {
+      "id": "beekeeping-05",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "days_5",
+      "correct": true,
+      "conf": 0.9999,
+      "brier": 1.9999999999997797e-8
+    },
+    {
+      "id": "beekeeping-06",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "compliant",
+      "correct": true,
+      "conf": 0.9983000000000001,
+      "brier": 0.000004579999999999742
+    },
+    {
+      "id": "beekeeping-07",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9959,
+      "brier": 0.00001680999999999994
+    },
+    {
+      "id": "beekeeping-08",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9992,
+      "brier": 6.4e-7
+    },
+    {
+      "id": "beekeeping-09",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9975,
+      "brier": 0.0000062499999999997335
+    },
+    {
+      "id": "beekeeping-10",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9992,
+      "brier": 6.4e-7
+    },
+    {
+      "id": "beekeeping-11",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 1,
+      "correct": true,
+      "conf": 0.9997,
+      "brier": 1.3999999999998018e-7,
+      "within1": true,
+      "absError": 0
+    },
+    {
+      "id": "beekeeping-12",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 2,
+      "correct": true,
+      "conf": 0.7515,
+      "brier": 0.12130850000000003,
+      "within1": true,
+      "absError": 0.25
+    },
+    {
+      "id": "cargo-stowage-01",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "h2",
+      "correct": true,
+      "conf": 0.9933,
+      "brier": 0.00006830000000000052
+    },
+    {
+      "id": "cargo-stowage-02",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "d4",
+      "correct": false,
+      "conf": 0.4975,
+      "brier": 1.2115555
+    },
+    {
+      "id": "cargo-stowage-03",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "h2",
+      "correct": false,
+      "conf": 0.7658,
+      "brier": 1.3464296600000003
+    },
+    {
+      "id": "cargo-stowage-04",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "tiers_3",
+      "correct": true,
+      "conf": 0.9997,
+      "brier": 1.7999999999998017e-7
+    },
+    {
+      "id": "cargo-stowage-05",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "d1",
+      "correct": false,
+      "conf": 0.6642000000000001,
+      "brier": 0.9124549400000002
+    },
+    {
+      "id": "cargo-stowage-06",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "deck_or_hold",
+      "correct": true,
+      "conf": 0.9993,
+      "brier": 9.800000000000474e-7
+    },
+    {
+      "id": "cargo-stowage-07",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": false,
+      "conf": 0.9964,
+      "brier": 0.9928129599999999
+    },
+    {
+      "id": "cargo-stowage-08",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9968,
+      "brier": 0.000010239999999999877
+    },
+    {
+      "id": "cargo-stowage-09",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9627,
+      "brier": 0.0013912899999999999
+    },
+    {
+      "id": "cargo-stowage-10",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9903,
+      "brier": 0.00009409
+    },
+    {
+      "id": "cargo-stowage-11",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 0,
+      "correct": true,
+      "conf": 0.9974000000000001,
+      "brier": 0.000013019999999999669,
+      "within1": true,
+      "absError": 0
+    },
+    {
+      "id": "cargo-stowage-12",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 2,
+      "correct": true,
+      "conf": 0.9994,
+      "brier": 7.200000000000539e-7,
+      "within1": true,
+      "absError": 0
+    },
+    {
+      "id": "radio-bandplan-01",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "cw_only",
+      "correct": true,
+      "conf": 0.9984000000000001,
+      "brier": 0.000004819999999999792
+    },
+    {
+      "id": "radio-bandplan-02",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "f_7062",
+      "correct": false,
+      "conf": 0.7631,
+      "brier": 1.19322814
+    },
+    {
+      "id": "radio-bandplan-03",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "w50",
+      "correct": true,
+      "conf": 0.9998,
+      "brier": 5.999999999999118e-8
+    },
+    {
+      "id": "radio-bandplan-04",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "f_7120",
+      "correct": true,
+      "conf": 0.8956,
+      "brier": 0.018190460000000012
+    },
+    {
+      "id": "radio-bandplan-05",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "f_7065",
+      "correct": true,
+      "conf": 0.9953000000000001,
+      "brier": 0.00003185999999999931
+    },
+    {
+      "id": "radio-bandplan-06",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "f_7051",
+      "correct": true,
+      "conf": 0.8278,
+      "brier": 0.041085500000000004
+    },
+    {
+      "id": "radio-bandplan-07",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9985,
+      "brier": 0.00000225
+    },
+    {
+      "id": "radio-bandplan-08",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9959,
+      "brier": 0.00001680999999999994
+    },
+    {
+      "id": "radio-bandplan-09",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9526,
+      "brier": 0.00224676
+    },
+    {
+      "id": "radio-bandplan-10",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9797,
+      "brier": 0.0004120899999999994
+    },
+    {
+      "id": "radio-bandplan-11",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 2,
+      "correct": true,
+      "conf": 0.9987,
+      "brier": 0.0000027799999999999166,
+      "within1": true,
+      "absError": 0
+    },
+    {
+      "id": "radio-bandplan-12",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 0,
+      "correct": false,
+      "conf": 0.9483,
+      "brier": 1.8176625000000002,
+      "within1": true,
+      "absError": 0.9299999999999999
+    },
+    {
+      "id": "library-cataloguing-01",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "c200",
+      "correct": true,
+      "conf": 0.9999,
+      "brier": 1.9999999999997797e-8
+    },
+    {
+      "id": "library-cataloguing-02",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "c400",
+      "correct": false,
+      "conf": 0.9707,
+      "brier": 1.8845169800000001
+    },
+    {
+      "id": "library-cataloguing-03",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "c100",
+      "correct": true,
+      "conf": 0.9995,
+      "brier": 4.999999999999449e-7
+    },
+    {
+      "id": "library-cataloguing-04",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "d14",
+      "correct": false,
+      "conf": 0.9573,
+      "brier": 1.83399606
+    },
+    {
+      "id": "library-cataloguing-05",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "d14",
+      "correct": true,
+      "conf": 0.9999,
+      "brier": 1.9999999999997797e-8
+    },
+    {
+      "id": "library-cataloguing-06",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "not_loanable",
+      "correct": true,
+      "conf": 0.9996,
+      "brier": 2.5999999999996474e-7
+    },
+    {
+      "id": "library-cataloguing-07",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9975,
+      "brier": 0.0000062499999999997335
+    },
+    {
+      "id": "library-cataloguing-08",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9959,
+      "brier": 0.000016810000000000003
+    },
+    {
+      "id": "library-cataloguing-09",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9707,
+      "brier": 0.0008584899999999996
+    },
+    {
+      "id": "library-cataloguing-10",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9993,
+      "brier": 4.9e-7
+    },
+    {
+      "id": "library-cataloguing-11",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 1,
+      "correct": true,
+      "conf": 0.9993,
+      "brier": 8.600000000000475e-7,
+      "within1": true,
+      "absError": 0
+    },
+    {
+      "id": "library-cataloguing-12",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 0,
+      "correct": true,
+      "conf": 0.9962000000000001,
+      "brier": 0.000022379999999999352,
+      "within1": true,
+      "absError": 0.01
+    },
+    {
+      "id": "orchard-irrigation-01",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "mm_23",
+      "correct": true,
+      "conf": 0.9991,
+      "brier": 0.0000016200000000000213
+    },
+    {
+      "id": "orchard-irrigation-02",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "wait",
+      "correct": true,
+      "conf": 0.9886,
+      "brier": 0.0002511199999999992
+    },
+    {
+      "id": "orchard-irrigation-03",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "mm_25",
+      "correct": true,
+      "conf": 0.991,
+      "brier": 0.00015506000000000013
+    },
+    {
+      "id": "orchard-irrigation-04",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "irrigate_today",
+      "correct": true,
+      "conf": 0.9947,
+      "brier": 0.00003953999999999969
+    },
+    {
+      "id": "orchard-irrigation-05",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "frost_protection_only",
+      "correct": true,
+      "conf": 0.9897,
+      "brier": 0.0001570599999999995
+    },
+    {
+      "id": "orchard-irrigation-06",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "t_2130",
+      "correct": true,
+      "conf": 0.9974000000000001,
+      "brier": 0.000010019999999999667
+    },
+    {
+      "id": "orchard-irrigation-07",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9627,
+      "brier": 0.0013912899999999999
+    },
+    {
+      "id": "orchard-irrigation-08",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9981,
+      "brier": 0.00000361
+    },
+    {
+      "id": "orchard-irrigation-09",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9859,
+      "brier": 0.00019881
+    },
+    {
+      "id": "orchard-irrigation-10",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.867,
+      "brier": 0.017689000000000003
+    },
+    {
+      "id": "orchard-irrigation-11",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 2,
+      "correct": true,
+      "conf": 0.9106,
+      "brier": 0.013758960000000008,
+      "within1": true,
+      "absError": 0.07000000000000006
+    },
+    {
+      "id": "orchard-irrigation-12",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 2,
+      "correct": false,
+      "conf": 0.9885,
+      "brier": 1.96798334,
+      "within1": true,
+      "absError": 1
+    },
+    {
+      "id": "rowing-regatta-01",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "j16",
+      "correct": false,
+      "conf": 0.4547,
+      "brier": 0.51211564
+    },
+    {
+      "id": "rowing-regatta-02",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "masters_c",
+      "correct": false,
+      "conf": 0.9258,
+      "brier": 1.74235806
+    },
+    {
+      "id": "rowing-regatta-03",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "masters_c",
+      "correct": true,
+      "conf": 0.7313,
+      "brier": 0.12922314000000004
+    },
+    {
+      "id": "rowing-regatta-04",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "lane_4",
+      "correct": true,
+      "conf": 0.9995,
+      "brier": 4.1999999999994495e-7
+    },
+    {
+      "id": "rowing-regatta-05",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "race_with_6kg",
+      "correct": true,
+      "conf": 0.9986,
+      "brier": 0.000002819999999999879
+    },
+    {
+      "id": "rowing-regatta-06",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "crew_harrow",
+      "correct": true,
+      "conf": 0.8164,
+      "brier": 0.05062841999999999
+    },
+    {
+      "id": "rowing-regatta-07",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9992,
+      "brier": 6.400000000000366e-7
+    },
+    {
+      "id": "rowing-regatta-08",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9994,
+      "brier": 3.6000000000005394e-7
+    },
+    {
+      "id": "rowing-regatta-09",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9991,
+      "brier": 8.1e-7
+    },
+    {
+      "id": "rowing-regatta-10",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9975,
+      "brier": 0.00000625
+    },
+    {
+      "id": "rowing-regatta-11",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 1,
+      "correct": true,
+      "conf": 0.9996,
+      "brier": 2.5999999999996474e-7,
+      "within1": true,
+      "absError": 0
+    },
+    {
+      "id": "rowing-regatta-12",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 2,
+      "correct": true,
+      "conf": 0.7539,
+      "brier": 0.10807465999999999,
+      "within1": true,
+      "absError": 0.18999999999999995
+    },
+    {
+      "id": "museum-conservation-01",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "lux_50",
+      "correct": true,
+      "conf": 1,
+      "brier": 0
+    },
+    {
+      "id": "museum-conservation-02",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "rh_35",
+      "correct": true,
+      "conf": 0.9958,
+      "brier": 0.00003445999999999985
+    },
+    {
+      "id": "museum-conservation-03",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "lux_50",
+      "correct": true,
+      "conf": 0.9996,
+      "brier": 2.399999999999647e-7
+    },
+    {
+      "id": "museum-conservation-04",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "add_uv_filter",
+      "correct": true,
+      "conf": 0.9999,
+      "brier": 1.9999999999997797e-8
+    },
+    {
+      "id": "museum-conservation-05",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "d150",
+      "correct": true,
+      "conf": 0.9057000000000001,
+      "brier": 0.014655299999999993
+    },
+    {
+      "id": "museum-conservation-06",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "swing_only",
+      "correct": true,
+      "conf": 0.5535,
+      "brier": 0.38542886
+    },
+    {
+      "id": "museum-conservation-07",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9985,
+      "brier": 0.0000022499999999998374
+    },
+    {
+      "id": "museum-conservation-08",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9399,
+      "brier": 0.00361201
+    },
+    {
+      "id": "museum-conservation-09",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9669,
+      "brier": 0.00109561
+    },
+    {
+      "id": "museum-conservation-10",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9707,
+      "brier": 0.0008584899999999996
+    },
+    {
+      "id": "museum-conservation-11",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 1,
+      "correct": true,
+      "conf": 0.9045,
+      "brier": 0.014985580000000005,
+      "within1": true,
+      "absError": 0.06000000000000005
+    },
+    {
+      "id": "museum-conservation-12",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 2,
+      "correct": false,
+      "conf": 0.4941,
+      "brier": 0.5002602199999999,
+      "within1": true,
+      "absError": 0.52
+    },
+    {
+      "id": "glacier-permits-01",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "independent",
+      "correct": true,
+      "conf": 0.9999,
+      "brier": 1.9999999999997797e-8
+    },
+    {
+      "id": "glacier-permits-02",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "guides_2",
+      "correct": true,
+      "conf": 0.999,
+      "brier": 0.000001680000000000002
+    },
+    {
+      "id": "glacier-permits-03",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "guides_2",
+      "correct": false,
+      "conf": 0.8141,
+      "brier": 1.33255586
+    },
+    {
+      "id": "glacier-permits-04",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "guided",
+      "correct": true,
+      "conf": 0.977,
+      "brier": 0.0009483800000000008
+    },
+    {
+      "id": "glacier-permits-05",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "cr_140",
+      "correct": false,
+      "conf": 0.5753,
+      "brier": 0.6969556200000001
+    },
+    {
+      "id": "glacier-permits-06",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "not_eligible",
+      "correct": true,
+      "conf": 0.9873000000000001,
+      "brier": 0.00023113999999999833
+    },
+    {
+      "id": "glacier-permits-07",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9954,
+      "brier": 0.00002116
+    },
+    {
+      "id": "glacier-permits-08",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9992,
+      "brier": 6.400000000000366e-7
+    },
+    {
+      "id": "glacier-permits-09",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9964,
+      "brier": 0.00001296
+    },
+    {
+      "id": "glacier-permits-10",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.7549,
+      "brier": 0.06007400999999999
+    },
+    {
+      "id": "glacier-permits-11",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 0,
+      "correct": false,
+      "conf": 0.9774,
+      "brier": 1.9277762600000001,
+      "within1": true,
+      "absError": 0.97
+    },
+    {
+      "id": "glacier-permits-12",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 0,
+      "correct": true,
+      "conf": 0.9818,
+      "brier": 0.00046487999999999976,
+      "within1": true,
+      "absError": 0.03
+    },
+    {
+      "id": "brewing-fermentation-01",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "c10",
+      "correct": true,
+      "conf": 0.9999,
+      "brier": 1.9999999999997797e-8
+    },
+    {
+      "id": "brewing-fermentation-02",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "b180",
+      "correct": true,
+      "conf": 0.9989,
+      "brier": 0.0000018599999999999777
+    },
+    {
+      "id": "brewing-fermentation-03",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "b210",
+      "correct": true,
+      "conf": 0.9974,
+      "brier": 0.000010740000000000243
+    },
+    {
+      "id": "brewing-fermentation-04",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "hold_temperature",
+      "correct": false,
+      "conf": 0.8668,
+      "brier": 1.5032047
+    },
+    {
+      "id": "brewing-fermentation-05",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "package",
+      "correct": true,
+      "conf": 0.9984000000000001,
+      "brier": 0.000004819999999999792
+    },
+    {
+      "id": "brewing-fermentation-06",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "quarantine",
+      "correct": true,
+      "conf": 0.9996,
+      "brier": 2.5999999999996474e-7
+    },
+    {
+      "id": "brewing-fermentation-07",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9991,
+      "brier": 8.100000000000215e-7
+    },
+    {
+      "id": "brewing-fermentation-08",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": false,
+      "conf": 0.7311,
+      "brier": 0.53450721
+    },
+    {
+      "id": "brewing-fermentation-09",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.8355,
+      "brier": 0.027060249999999994
+    },
+    {
+      "id": "brewing-fermentation-10",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9859,
+      "brier": 0.00019881
+    },
+    {
+      "id": "brewing-fermentation-11",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 3,
+      "correct": false,
+      "conf": 0.942,
+      "brier": 1.82442078,
+      "within1": true,
+      "absError": 0.9100000000000001
+    },
+    {
+      "id": "brewing-fermentation-12",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 1,
+      "correct": false,
+      "conf": 0.846,
+      "brier": 1.5007738199999998,
+      "within1": true,
+      "absError": 0.94
+    },
+    {
+      "id": "railway-signalling-01",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "single_yellow",
+      "correct": true,
+      "conf": 0.9997,
+      "brier": 1.1999999999998016e-7
+    },
+    {
+      "id": "railway-signalling-02",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "stop_and_contact_signaller",
+      "correct": true,
+      "conf": 1,
+      "brier": 0
+    },
+    {
+      "id": "railway-signalling-03",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "kmh_15",
+      "correct": true,
+      "conf": 0.9996,
+      "brier": 2.5999999999996474e-7
+    },
+    {
+      "id": "railway-signalling-04",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "kmh_40",
+      "correct": true,
+      "conf": 0.9998,
+      "brier": 7.999999999999119e-8
+    },
+    {
+      "id": "railway-signalling-05",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "wait_for_correct_token",
+      "correct": true,
+      "conf": 0.9998,
+      "brier": 5.99999999999912e-8
+    },
+    {
+      "id": "railway-signalling-06",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "post_distant_lookout",
+      "correct": true,
+      "conf": 0.9457,
+      "brier": 0.005800860000000001
+    },
+    {
+      "id": "railway-signalling-07",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9876,
+      "brier": 0.00015376
+    },
+    {
+      "id": "railway-signalling-08",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9959,
+      "brier": 0.00001680999999999994
+    },
+    {
+      "id": "railway-signalling-09",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9924,
+      "brier": 0.00005776
+    },
+    {
+      "id": "railway-signalling-10",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.7549,
+      "brier": 0.06007400999999999
+    },
+    {
+      "id": "railway-signalling-11",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 1,
+      "correct": true,
+      "conf": 0.9383,
+      "brier": 0.005756939999999998,
+      "within1": true,
+      "absError": 0.010000000000000009
+    },
+    {
+      "id": "railway-signalling-12",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 3,
+      "correct": true,
+      "conf": 0.9994,
+      "brier": 5.000000000000539e-7,
+      "within1": true,
+      "absError": 0
+    },
+    {
+      "id": "vet-dosing-01",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "mg_300",
+      "correct": true,
+      "conf": 0.9995,
+      "brier": 3.5999999999994494e-7
+    },
+    {
+      "id": "vet-dosing-02",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "mg40_q24h",
+      "correct": true,
+      "conf": 0.9999,
+      "brier": 1.9999999999997797e-8
+    },
+    {
+      "id": "vet-dosing-03",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "mg_240",
+      "correct": true,
+      "conf": 0.999,
+      "brier": 0.0000014600000000000017
+    },
+    {
+      "id": "vet-dosing-04",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "mg_1000",
+      "correct": true,
+      "conf": 0.9924,
+      "brier": 0.00010346000000000079
+    },
+    {
+      "id": "vet-dosing-05",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "do_not_give",
+      "correct": true,
+      "conf": 1,
+      "brier": 0
+    },
+    {
+      "id": "vet-dosing-06",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "one_and_half_200",
+      "correct": true,
+      "conf": 0.6078,
+      "brier": 0.29024375999999996
+    },
+    {
+      "id": "vet-dosing-07",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9797,
+      "brier": 0.0004120899999999994
+    },
+    {
+      "id": "vet-dosing-08",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9993,
+      "brier": 4.9e-7
+    },
+    {
+      "id": "vet-dosing-09",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.9797,
+      "brier": 0.00041208999999999994
+    },
+    {
+      "id": "vet-dosing-10",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.7549,
+      "brier": 0.06007400999999999
+    },
+    {
+      "id": "vet-dosing-11",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 0,
+      "correct": true,
+      "conf": 0.5926,
+      "brier": 0.33178664,
+      "within1": true,
+      "absError": 0.41
+    },
+    {
+      "id": "vet-dosing-12",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 2,
+      "correct": true,
+      "conf": 0.9323,
+      "brier": 0.008201059999999998,
+      "within1": true,
+      "absError": 0.08000000000000007
+    },
+    {
+      "id": "garden-allocation-01",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "standard",
+      "correct": true,
+      "conf": 0.9991,
+      "brier": 0.0000012600000000000214
+    },
+    {
+      "id": "garden-allocation-02",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "applicant_b",
+      "correct": true,
+      "conf": 0.7894,
+      "brier": 0.06856376
+    },
+    {
+      "id": "garden-allocation-03",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "applicant_a",
+      "correct": true,
+      "conf": 0.6078,
+      "brier": 0.29024375999999996
+    },
+    {
+      "id": "garden-allocation-04",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "fee_10",
+      "correct": true,
+      "conf": 0.9989,
+      "brier": 0.0000018599999999999777
+    },
+    {
+      "id": "garden-allocation-05",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "reclaim",
+      "correct": true,
+      "conf": 0.9305,
+      "brier": 0.0078755
+    },
+    {
+      "id": "garden-allocation-06",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": "applicant_c",
+      "correct": true,
+      "conf": 0.9879,
+      "brier": 0.00024388
+    },
+    {
+      "id": "garden-allocation-07",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": false,
+      "correct": true,
+      "conf": 0.999,
+      "brier": 0.000001
+    },
+    {
+      "id": "garden-allocation-08",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9797,
+      "brier": 0.0004120899999999994
+    },
+    {
+      "id": "garden-allocation-09",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": false,
+      "conf": 0.5622,
+      "brier": 0.31606884
+    },
+    {
+      "id": "garden-allocation-10",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": true,
+      "correct": true,
+      "conf": 0.9985,
+      "brier": 0.0000022499999999998374
+    },
+    {
+      "id": "garden-allocation-11",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 0,
+      "correct": true,
+      "conf": 0.9665,
+      "brier": 0.001990979999999998,
+      "within1": true,
+      "absError": 0.04
+    },
+    {
+      "id": "garden-allocation-12",
+      "served": "decider-pro-1.0.0",
+      "ok": true,
+      "pred": 2,
+      "correct": false,
+      "conf": 0.6247,
+      "brier": 1.0029277,
+      "within1": true,
+      "absError": 0.9199999999999999
+    }
+  ]
+}

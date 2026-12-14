@@ -30,6 +30,7 @@ You need Node 22.6 or later. The trained weights ship in `models/keel-3` (Keel-3
 | `KEEL_ENGINE` | Unset (neural) | Set to `lexical` to force the Keel-1 fallback judge. |
 | `KEEL_RATE_PER_MINUTE` | `120` | Decisions allowed per 60 s per process. `0` turns the limit off (benchmark runs). |
 | `KEEL_PRO_URL` | `http://127.0.0.1:8090` | Keel-Pro sidecar for the `decider-pro-1.0.0` pin (loopback only, see `artifacts/parity/pro/SERVE.md`). |
+| `KEEL_UPSTREAM_URL` | unset | Any System One server (for example karpo-decision) behind the `decider-upstream` pin. Loopback only unless `KEEL_UPSTREAM_ALLOW_REMOTE=1`; see [Upstream backend](upstream.md). |
 
 ## Get your token
 
@@ -55,7 +56,7 @@ While it is off, `POST /api/v1/systemone` returns `409` and no model runs; agent
 
 ## Connect an agent
 
-The bundled MCP server, `mcp/keel-mcp-server.mjs` (bin `keel-mcp`), gives any MCP client three tools: `keel_status`, `keel_decide` and `keel_switch`. It reads `KEEL_URL` (default `http://localhost:8080`), `KEEL_TOKEN` and `KEEL_TIMEOUT_MS` (default 15000). Copy-paste configs for GitHub Copilot CLI, VS Code Copilot, Claude Code, OpenAI Codex CLI and Cursor are in [Integrations](integrations.md). Check the bridge with `node mcp/smoke.mjs`.
+The bundled MCP server, `mcp/keel-mcp-server.mjs` (bin `keel-mcp`), gives any MCP client three tools: `keel_status`, `keel_decide` and `keel_switch`. It reads `KEEL_URL` (default `http://localhost:8080`), `KEEL_TOKEN` (derived locally when unset and `KEEL_URL` is loopback) and `KEEL_TIMEOUT_MS` (default 15000). Copy-paste configs for GitHub Copilot CLI, VS Code Copilot, Claude Code, OpenAI Codex CLI and Cursor are in [Integrations](integrations.md). Check the bridge with `node mcp/smoke.mjs`.
 
 ## Use the bench UI
 

@@ -26,6 +26,7 @@ Where it is weaker: a 9B hosted model or a frontier LLM is more accurate on hard
 | Run it in five minutes | [Quickstart](quickstart.md) |
 | Plug it into Copilot, Claude Code, Codex or Cursor | [Integrations](integrations.md) |
 | Run it in Docker, Kubernetes or the cloud (CPU or GPU) | [Deploy](deployment.md) |
+| Put karpo-decision or another System One server behind Keel | [Upstream backend](upstream.md) |
 | Understand state, questions, confidence and the τ gate | [Concepts](concepts.md) |
 | See what it is good for, with runnable requests | [50 use cases](use-cases.md) |
 | Look up an endpoint or field | [API reference](api-reference.md) |
@@ -39,6 +40,8 @@ Where it is weaker: a 9B hosted model or a frontier LLM is more accurate on hard
 | How many tokens does it save? | [Token savings](token-savings.md) |
 | How does it compare with Jev, MSD1 and an LLM? | [Comparison](comparison.md) |
 | What is the model, what was it trained on, what are its limits? | [Model card](model-card.md) |
+| How do Keel and karpo-decision do on domains nobody trained on? | [Unseen-domain benchmark](unseen-bench.md) |
+| Why does a 9B tie our 27B? | [Postmortem](postmortem.md) |
 | What changed in Keel-3? | [Release notes](release-notes.md) |
 
 ## Going deeper

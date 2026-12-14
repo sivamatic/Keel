@@ -178,6 +178,9 @@ For a smaller GPU or Apple silicon, the GGUF build runs in llama.cpp. It answers
 (`scripts/di/gguf_engine.py` shows the exact prompt and scoring). The Keel server does not proxy to llama.cpp today,
 so call it from your own code, or use the sidecar for the `decider-pro-1.0.0` pin.
 
+To put another System One server (for example karpo-decision) behind Keel's key, switch and MCP tools, set
+`KEEL_UPSTREAM_URL` and call the `decider-upstream` pin. See [Upstream backend](upstream.md).
+
 ## Security checklist
 
 - [ ] `KEEL_SECRET` is long, random, and comes from a secret store. Never bake it into an image or commit it.
@@ -196,6 +199,9 @@ so call it from your own code, or use the sidecar for the `decider-pro-1.0.0` pi
 | `KEEL_HOST` | `127.0.0.1` (`0.0.0.0` in the image) | Interface to listen on |
 | `PORT` | `8080` | HTTP port |
 | `KEEL_PRO_URL` | `http://127.0.0.1:8090` | Keel-Pro sidecar; loopback only |
+| `KEEL_UPSTREAM_URL` | unset | System One server behind the `decider-upstream` pin; loopback only unless `KEEL_UPSTREAM_ALLOW_REMOTE=1` |
+| `KEEL_UPSTREAM_TOKEN` | unset | Bearer sent to the upstream, if it needs one |
+| `KEEL_UPSTREAM_MODEL` | upstream default | Model name sent to the upstream |
 | `KEEL_RATE_PER_MINUTE` | `120` | Decisions per minute per instance; `0` turns the limit off |
 | `KEEL_MODEL_DIR` | `models/keel-3`, then `models/keel-2` | Keel-Lite model directory |
 | `DATABASE_URL` | unset (embedded PGlite) | Postgres for the shared on/off switch |

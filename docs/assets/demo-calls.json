@@ -1,0 +1,92 @@
+{
+  "note": "Real responses recorded on 2026-12-13 from a local Keel dev server (RTX 5090 for Keel-Pro). ms is the second call (warm), wall clock from the client.",
+  "state": "Deploy 4812 to checkout-api finished at 14:05. Since then 40% of EU card payments fail with HTTP 500. Rollback to 4811 is one command and was tested yesterday.",
+  "calls": [
+    {
+      "response": {
+        "model": "decider-3.0.0",
+        "answers": {
+          "owner": {
+            "type": "choice",
+            "choice": "payments",
+            "confidence": 0.882,
+            "probabilities": {
+              "infra": 0.1171,
+              "payments": 0.8815,
+              "docs": 0.0014
+            }
+          },
+          "severity": {
+            "type": "score",
+            "score": 1.93,
+            "confidence": 0.572,
+            "legend": {
+              "0": "minor",
+              "1": "moderate",
+              "2": "major",
+              "3": "critical"
+            },
+            "probabilities": {
+              "0": 0.0375,
+              "1": 0.1922,
+              "2": 0.572,
+              "3": 0.1983
+            }
+          },
+          "rollback": {
+            "type": "noul",
+            "noul": 0.515
+          }
+        },
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "ms": 21
+    },
+    {
+      "response": {
+        "model": "decider-pro-1.0.0",
+        "answers": {
+          "owner": {
+            "type": "choice",
+            "choice": "payments",
+            "confidence": 0.998,
+            "probabilities": {
+              "infra": 0.0019,
+              "payments": 0.9981,
+              "docs": 0
+            }
+          },
+          "severity": {
+            "type": "score",
+            "score": 2.56,
+            "confidence": 0.602,
+            "legend": {
+              "0": "minor",
+              "1": "moderate",
+              "2": "major",
+              "3": "critical"
+            },
+            "probabilities": {
+              "0": 0.0038,
+              "1": 0.0299,
+              "2": 0.3648,
+              "3": 0.6015
+            }
+          },
+          "rollback": {
+            "type": "noul",
+            "noul": 0.9859
+          }
+        },
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "ms": 386
+    }
+  ]
+}

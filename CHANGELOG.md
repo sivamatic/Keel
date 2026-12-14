@@ -8,6 +8,15 @@ package major version.
 ## [Unreleased]
 
 ### Added
+- `decider-upstream` pin: forwards System One requests to any compatible server set in `KEEL_UPSTREAM_URL` (for
+  example karpo-decision), behind Keel's key, switch, rate limit and MCP tools. Loopback only unless
+  `KEEL_UPSTREAM_ALLOW_REMOTE=1`. See `docs/upstream.md`.
+- Unseen-domain benchmark (`bench/unseen/`, `scripts/unseen-bench.mjs`): 144 cases over 12 fictional rulebooks, frozen
+  by sha256, with every model's predictions committed and a leaderboard in `docs/unseen-bench.md`.
+- The container image now includes the MCP server. When `KEEL_TOKEN` is unset and `KEEL_URL` is loopback, the MCP server
+  derives the local key itself, so `docker exec -i keel node mcp/keel-mcp-server.mjs` works with no clone.
+- `docs/postmortem.md`: why Keel-Pro (27B) ties karpo-decision-9B on unseen domains and trails it on the Decision Index.
+- Demo GIF (`docs/assets/keel-demo.gif`) recorded from real calls.
 - All 139,677 Keel-Pro Decision Index 0.3 answers published as
   [neerumsr/keel-pro-di-results](https://huggingface.co/datasets/neerumsr/keel-pro-di-results) so the 62.73 can be
   re-scored independently.
