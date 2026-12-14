@@ -1,0 +1,115 @@
+name: Publish MCP server
+
+# Publishes mcp/ to npm as keel-decider-mcp, then lists it in the MCP Registry as io.github.sivamatic/keel.
+# Bump the version in mcp/package.json and in both places in server.json, then push a tag mcp-v<version>
+# (or run this workflow by hand). Needs the NPM_TOKEN repository secret; the registry login uses GitHub OIDC.
+
+on:
+  push:
+    tags: ["mcp-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm provenance and MCP Registry login
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.28
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Check versions agree
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs'
+          const pkg = JSON.parse(readFileSync('mcp/package.json', 'utf8'))
+          const srv = JSON.parse(readFileSync('server.json', 'utf8'))
+          const npm = srv.packages.find((p) => p.registryType === 'npm')
+          const errors = []
+          if (pkg.mcpName !== srv.name) errors.push(`mcpName ${pkg.mcpName} != server.json name ${srv.name}`)
+          if (npm.identifier !== pkg.name) errors.push(`server.json identifier ${npm.identifier} != ${pkg.name}`)
+          if (npm.version !== pkg.version || srv.version !== pkg.version) errors.push(`server.json versions must be ${pkg.version}`)
+          const ref = process.env.GITHUB_REF_NAME
+          if (ref.startsWith('mcp-v') && ref.slice(5) !== pkg.version) errors.push(`tag ${ref} != mcp-v${pkg.version}`)
+          if (errors.length) { console.error(errors.join('\n')); process.exit(1) }
+          console.log(`${pkg.name}@${pkg.version} as ${srv.name}`)
+          JS
+
+      - name: Test the key derivation and the package
+        run: |
+          cp LICENSE NOTICE mcp/
+          cd mcp
+          npm install --no-audit --no-fund --omit=dev
+          node -e "import('./local-key.mjs').then(m => { if (m.localKey({ KEEL_SECRET: 'x' }).length !== 40) process.exit(1) })"
+          init='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}'
+          { echo "$init"; sleep 3; } | timeout 10 node keel-mcp-server.mjs | tee /tmp/init.txt || true
+          grep -q '"serverInfo"' /tmp/init.txt
+          npm pack --dry-run
+
+      - name: Publish to npm
+        working-directory: mcp
+        run: |
+          if npm view "$(node -p "require('./package.json').name")@$(node -p "require('./package.json').version")" version 2>/dev/null; then
+            echo "Already on npm, skipping."
+          else
+            npm publish --provenance --access public
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      - name: Wait for the npm version in server.json
+        timeout-minutes: 10
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs'
+          import { setTimeout as sleep } from 'node:timers/promises'
+          const { packages = [] } = JSON.parse(readFileSync('server.json', 'utf8'))
+          for (const { registryType, identifier, version } of packages) {
+            if (registryType !== 'npm') continue
+            const url = 'https://registry.npmjs.org/' + encodeURIComponent(identifier) + '/' + encodeURIComponent(version)
+            console.log('Checking', url)
+            while (true) {
+              const res = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(10000) })
+              if (res.status === 404) { await res.body.cancel(); await sleep(15000); continue }
+              if (!res.ok) throw Error('npm returned HTTP ' + res.status)
+              const meta = await res.json()
+              if (meta.name !== identifier || meta.version !== version) throw Error('Expected an exact npm release')
+              break
+            }
+          }
+          JS
+
+      - name: Publish to the MCP Registry
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
