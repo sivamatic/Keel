@@ -7,7 +7,7 @@
 [![Decision Index 0.3](https://img.shields.io/badge/Decision%20Index%200.3-62.73-22d3ee.svg)](artifacts/parity/pro/di-results.md)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20weights-neerumsr%2Fkeel--pro-ffcc4d.svg)](https://huggingface.co/neerumsr/keel-pro)
 
-![Keel: open-weight decision model for AI agents. Keel-Pro scores 62.73 on the Decision Index 0.3 public suite.](docs/media/keel-social-card.png)
+![Keel: the local decision layer for AI agents. 144 decisions on 12 unseen domains, 139,677 benchmark answers published, a 13M-parameter default model that runs on CPU.](docs/media/keel-social-card.jpg)
 
 > **New: an unseen-domain benchmark, and karpo-decision behind Keel.** On 144 decisions over 12 fictional rulebooks
 > no model trained on, Keel-Pro (27B) scores 85.4% and karpo-decision-9B 84.7%, a statistical tie, and the 9B is 6×
