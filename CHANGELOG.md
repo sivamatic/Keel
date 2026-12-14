@@ -13,6 +13,8 @@ package major version.
   on an `mcp-v*` tag.
 
 ### Changed
+- New social card (`docs/media/keel-social-card.jpg`, 2560 × 1280): an underwater photo of a keel, with the v3.1
+  story set in HTML and rendered by `docs/media/render-social-card.mjs`. It replaces the 62.73 card (`.png`).
 - The MCP server derives the local key with `mcp/local-key.mjs` instead of importing `auth.server.ts`, so it runs from
   npm. The derivation is read-only and is checked against `copilotKey()` in `src/lib/decider/mcp-key.test.ts`.
 

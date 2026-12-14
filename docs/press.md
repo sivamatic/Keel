@@ -2,10 +2,11 @@
 
 Everything you need to write about Keel, in one place. All numbers link to the run that produced them.
 
-![Keel social card: Keel-Pro scores 62.73 on the Decision Index 0.3 public suite](media/keel-social-card.png)
+![Keel social card: the local decision layer for AI agents](media/keel-social-card.jpg)
 
-Image: [`docs/media/keel-social-card.png`](media/keel-social-card.png) (1280 × 640, built from
-[`keel-social-card.html`](media/keel-social-card.html)). Free to reuse with credit.
+Image: [`docs/media/keel-social-card.jpg`](media/keel-social-card.jpg) (2560 × 1280, under 1 MB). Built from
+[`keel-social-card.html`](media/keel-social-card.html) with `node docs/media/render-social-card.mjs`. The underwater
+photo (`keel-social-photo.jpg`) is AI-generated and contains no text; all type is set in HTML. Free to reuse with credit.
 
 ## In one line
 
