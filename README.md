@@ -9,7 +9,13 @@
 
 ![Keel: open-weight decision model for AI agents. Keel-Pro scores 62.73 on the Decision Index 0.3 public suite.](docs/media/keel-social-card.png)
 
-> **New: Keel-Pro.** An open-weight Qwen3.5-27B LoRA that scores **62.73** on the full Decision Index 0.3 public
+> **New: an unseen-domain benchmark, and karpo-decision behind Keel.** On 144 decisions over 12 fictional rulebooks
+> no model trained on, Keel-Pro (27B) scores 85.4% and karpo-decision-9B 84.7%, a statistical tie, and the 9B is 6×
+> faster. Karpo also leads on the Decision Index, so Keel can now forward to it (`decider-upstream`) behind the same key,
+> switch and MCP tools. Every prediction is committed. [Leaderboard](docs/unseen-bench.md) ·
+> [Why our 27B ties a 9B](docs/postmortem.md) · [Upstream backend](docs/upstream.md)
+>
+> **Keel-Pro.** An open-weight Qwen3.5-27B LoRA that scores **62.73** on the full Decision Index 0.3 public
 > suite (139,677 requests, self-run with the DI kit). Median latency 245 ms on one RTX 5090.
 > For scale: the live DI board (0.4.1, 346 entries) ranks on private tests we have not been run on yet; on the public
 > index alone 62.73 would sit around #99, and the best entries score 73–75. [Story](docs/keel-pro.md) · [Model card](artifacts/parity/pro/MODEL_CARD.md) · [Deploy](docs/deployment.md)
@@ -19,6 +25,8 @@ Keel is a small open-weight decision model. You send it some text and a typed qu
 ```text
 state + question  ──►  Keel (local, ~15 ms)  ──►  {"choice":"billing","confidence":0.92,"probabilities":{…}}
 ```
+
+![The same incident request sent to Keel-Lite (unsure, 21 ms) and Keel-Pro (roll back at 0.99, 386 ms), recorded from real calls.](docs/assets/keel-demo.gif)
 
 [Quickstart](docs/quickstart.md) · [Concepts](docs/concepts.md) · [API reference](docs/api-reference.md) · [Integrations](docs/integrations.md) · [Deploy](docs/deployment.md) · [Token savings](docs/token-savings.md) · [Benchmarks](docs/benchmarks.md) · [Model card](docs/model-card.md) · [All docs](docs/index.md)
 

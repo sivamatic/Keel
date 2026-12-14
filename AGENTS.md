@@ -50,8 +50,8 @@ With a dev server running, `node mcp/smoke.mjs` (with `KEEL_TOKEN` set) checks t
    URL and marked "vendor-reported"; live numbers come only from real calls.
 2. Never delete or relabel an eval case to improve a number. If a label is wrong, say so and explain.
 3. Held-out integrity: training and data-generation code must not read
-   `src/lib/decider/eval-blind*.ts` or `artifacts/parity/blind/**`. Only the test suite and the final
-   benchmark harness read them.
+   `src/lib/decider/eval-blind*.ts`, `artifacts/parity/blind/**` or `bench/unseen/**`. Only the test suite and the
+   benchmark harnesses read them.
 4. Keep `src/lib/decider/hypothesis.ts` and `training/keel/hypothesis.py` behaviorally identical.
 5. Record the license of every downloaded dataset or weight in `docs/licenses.md`.
 

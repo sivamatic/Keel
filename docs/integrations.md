@@ -38,8 +38,27 @@ Server environment variables:
 | Variable | Default | Meaning |
 |---|---|---|
 | `KEEL_URL` | `http://localhost:8080` | Where Keel is running |
-| `KEEL_TOKEN` | none | The key. Required for `keel_decide` and `keel_switch`. |
+| `KEEL_TOKEN` | derived locally | The key. If unset and `KEEL_URL` is loopback, the server derives it like `npm run keel:token`. |
 | `KEEL_TIMEOUT_MS` | `15000` | Per-request timeout |
+
+### No clone: run the MCP server from the container
+
+Images from release 3.1 on include the MCP server and its dependencies. Inside the container the server derives the
+key from `KEEL_SECRET` itself, so no `KEEL_TOKEN` is needed:
+
+```bash
+export KEEL_SECRET="$(openssl rand -base64 48)"
+docker run -d --name keel -p 127.0.0.1:8080:8080 -e KEEL_SECRET ghcr.io/sivamatic/keel:3.1
+```
+
+Then point any client at `docker exec`:
+
+```json
+{ "command": "docker", "args": ["exec", "-i", "keel", "node", "mcp/keel-mcp-server.mjs"] }
+```
+
+The same derivation works from a clone: when `KEEL_TOKEN` is unset and `KEEL_URL` is a loopback address, the server
+reads the local key the same way `npm run keel:token` does.
 
 Always use the **absolute path** to the server file. In the snippets, `/path/to/Keel` stands for your clone (`C:\path\to\Keel` on Windows). **Never commit the key.** Every snippet below references `KEEL_TOKEN` from the environment.
 

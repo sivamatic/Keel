@@ -199,6 +199,9 @@ The response `model` names the Keel judge that answered, not the alias you sent.
 ## Next steps
 
 - [Concepts](concepts.md): how choice, score and noul work, and how to gate on confidence.
-- [Integrations](integrations.md): one-command setup for Copilot CLI, VS Code, Claude Code, Codex and Cursor.
+- [Integrations](integrations.md): one-command setup for Copilot CLI, VS Code, Claude Code, Codex and Cursor, including
+  a no-clone setup that runs the MCP server inside the container.
+- [Upstream backend](upstream.md): put karpo-decision or any other System One server behind Keel.
+- [Unseen-domain benchmark](unseen-bench.md): how Keel's models and karpo-decision compare on rulebooks no one trained on.
 - [Use cases](use-cases.md): 50 ready-to-run request bodies.
 - [API reference](api-reference.md): every field, limit and error.

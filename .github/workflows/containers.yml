@@ -4,10 +4,10 @@ name: Containers
 # Tags v*: build and publish to GitHub Container Registry as ghcr.io/<owner>/keel and ghcr.io/<owner>/keel-pro-sidecar.
 on:
   pull_request:
-    paths: ["Dockerfile", ".dockerignore", "serve/**", "src/**", "models/**", "package*.json", "vite.config.ts", ".github/workflows/containers.yml"]
+    paths: ["Dockerfile", ".dockerignore", "serve/**", "mcp/**", "src/**", "models/**", "package*.json", "vite.config.ts", ".github/workflows/containers.yml"]
   push:
     branches: [main]
-    paths: ["Dockerfile", ".dockerignore", "serve/**", "src/**", "models/**", "package*.json", "vite.config.ts", ".github/workflows/containers.yml"]
+    paths: ["Dockerfile", ".dockerignore", "serve/**", "mcp/**", "src/**", "models/**", "package*.json", "vite.config.ts", ".github/workflows/containers.yml"]
     tags: ["v*"]
   workflow_dispatch:
 
@@ -84,3 +84,11 @@ jobs:
             | tee /tmp/answer.json
           grep -q '"choice":"billing"' /tmp/answer.json
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8080/api/v1/systemone -d '{}')" = 401
+      - name: MCP server inside the image, no token configured
+        run: |
+          { printf '%s\n' \
+              '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}' \
+              '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+              '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"keel_decide","arguments":{"state":"I was charged twice.","questions":{"team":{"type":"choice","instructions":"Which team?","criteria":{"billing":"Payments","tech":"Bugs"}}}}}}'
+            sleep 15; } | timeout 30 docker exec -i keel node mcp/keel-mcp-server.mjs | tee /tmp/mcp.txt || true
+          grep -Eq 'choice.{1,8}billing' /tmp/mcp.txt

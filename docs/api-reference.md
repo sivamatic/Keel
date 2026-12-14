@@ -109,6 +109,8 @@ This is the same handler as `/api/v1/systemone`, mounted on the path Microsoft F
 | `decider-latest`, `decider-3.0.0`, `decider-preview` | Neural model (Keel-3) | Top probability |
 | `decider-2.0.0` | Keel-2, pinned (`models/keel-2`) | Top probability |
 | `decider-1.2.0`, `decider-1.1.0`, `decider-1.0.0` | Lexical judge `decider-1.2.0` | Top probability |
+| `decider-pro-1.0.0` | Keel-Pro sidecar at `KEEL_PRO_URL` | Top probability |
+| `decider-upstream` | The System One server at `KEEL_UPSTREAM_URL` ([Upstream backend](upstream.md)) | As the upstream returns |
 | `jev-latest`, `jev-1.14.0`, `jev-1.13.0`, `jev-preview` | Neural model | Jev style |
 | `microsoft-decision-1`, `Microsoft-Decision-1`, `microsoft/microsoft-decision-1`, `microsoft/microsoft-decision-1-20261009` | Neural model | Top probability |
 
@@ -129,8 +131,9 @@ This is the same handler as `/api/v1/systemone`, mounted on the path Microsoft F
 | Encoder window | about 256 tokens per (state, option) pair |
 | Rate | 120 decision requests per 60 seconds per server process (`KEEL_RATE_PER_MINUTE`) |
 
-The `decider-pro-1.0.0` pin (the optional Keel-Pro sidecar, `artifacts/parity/pro/SERVE.md`) reads long contexts, so
-it accepts an empty `state` (everything in the question), states up to 200,000 characters, instructions up to 100,000
+The `decider-pro-1.0.0` pin (the optional Keel-Pro sidecar, `artifacts/parity/pro/SERVE.md`) and the
+`decider-upstream` pin ([Upstream backend](upstream.md)) read long contexts, so they accept an empty `state`
+(everything in the question), states up to 200,000 characters, instructions up to 100,000
 and descriptions up to 8,000. The counts above are the same for every model.
 
 Reserved question ids are `confidence`, `probabilities`, `usage`, `model`, `answers`, `state`, `questions`, `error`, `type` and `quota`.

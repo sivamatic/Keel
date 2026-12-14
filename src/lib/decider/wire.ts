@@ -8,11 +8,14 @@ export const PREVIOUS_MODEL = "decider-2.0.0";
 export const LEXICAL_MODEL = "decider-1.2.0";
 /** Keel-Pro: the open-weight LLM decider, served by the optional loopback sidecar (serve/keel_pro_server.py). Opt-in pin only. */
 export const PRO_MODEL = "decider-pro-1.0.0";
+/** Any other System One server (e.g. karpo-decision) set with KEEL_UPSTREAM_URL. Opt-in pin only. */
+export const UPSTREAM_MODEL = "decider-upstream";
 
 export const MODEL_ALIASES = [
   "decider-latest",
   "decider-3.0.0",
   "decider-pro-1.0.0",
+  "decider-upstream",
   "decider-2.0.0",
   "decider-1.2.0",
   "decider-1.1.0",
@@ -39,6 +42,7 @@ export function resolveModel(model: string): string {
   if (wantsLexical(model)) return LEXICAL_MODEL;
   if (model === PREVIOUS_MODEL) return PREVIOUS_MODEL;
   if (model === PRO_MODEL) return PRO_MODEL;
+  if (model === UPSTREAM_MODEL) return UPSTREAM_MODEL;
   return CONCRETE_MODEL;
 }
 
@@ -95,7 +99,8 @@ export const PRO_LIMITS: Limits = {
 };
 
 export function limitsFor(model: string): Limits {
-  return resolveModel(model) === PRO_MODEL ? PRO_LIMITS : LIMITS;
+  const resolved = resolveModel(model);
+  return resolved === PRO_MODEL || resolved === UPSTREAM_MODEL ? PRO_LIMITS : LIMITS;
 }
 
 export type Json =
@@ -218,7 +223,7 @@ export function tryParse(
     const known = MODEL_ALIASES.some((alias) => alias === model);
     if (!known) {
       return bad(
-        `Unknown model "${model}". Use ${MODEL_ALIASES.join(", ")}. Aliases answer as ${CONCRETE_MODEL} (or ${PREVIOUS_MODEL} / ${PRO_MODEL} / ${LEXICAL_MODEL} when pinned).`,
+        `Unknown model "${model}". Use ${MODEL_ALIASES.join(", ")}. Aliases answer as ${CONCRETE_MODEL} (or ${PREVIOUS_MODEL} / ${PRO_MODEL} / ${UPSTREAM_MODEL} / ${LEXICAL_MODEL} when pinned).`,
       );
     }
   }
