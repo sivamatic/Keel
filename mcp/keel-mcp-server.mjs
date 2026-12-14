@@ -2,13 +2,38 @@
 // Keel MCP server (stdio). Bridges any MCP client to the local Keel HTTP API.
 // Env: KEEL_URL (default http://localhost:8080), KEEL_TOKEN (bearer for /systemone and /switch),
 //      KEEL_TIMEOUT_MS (default 15000).
+// Without KEEL_TOKEN and with a loopback KEEL_URL, the key is derived from the same local secret the server uses
+// (KEEL_SECRET or ~/.keel/secret), which is what makes `docker exec -i keel node mcp/keel-mcp-server.mjs` work.
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 
 const KEEL_URL = (process.env.KEEL_URL || "http://localhost:8080").replace(/\/+$/, "");
-const KEEL_TOKEN = process.env.KEEL_TOKEN || "";
 const TIMEOUT_MS = Number(process.env.KEEL_TIMEOUT_MS || 15000);
+
+function isLoopback(url) {
+  try {
+    const host = new URL(url).hostname.replace(/^\[|\]$/g, "");
+    return host === "localhost" || host === "::1" || /^127\./.test(host);
+  } catch {
+    return false;
+  }
+}
+
+let tokenPromise;
+function keelToken() {
+  tokenPromise ??= (async () => {
+    if (process.env.KEEL_TOKEN) return process.env.KEEL_TOKEN;
+    if (!isLoopback(KEEL_URL)) return "";
+    try {
+      const auth = await import(new URL("../src/lib/decider/auth.server.ts", import.meta.url).href);
+      return auth.copilotKey() ?? "";
+    } catch {
+      return "";
+    }
+  })();
+  return tokenPromise;
+}
 
 const INSTRUCTIONS = [
   "Keel is a local decision model (System One wire). Call keel_status once before the first decision;",
@@ -22,10 +47,11 @@ async function keel(path, { method = "GET", body, auth = false } = {}) {
   const headers = { Accept: "application/json" };
   if (body !== undefined) headers["Content-Type"] = "application/json";
   if (auth) {
-    if (!KEEL_TOKEN) {
-      return { ok: false, status: 0, data: { error: { type: "config", message: "KEEL_TOKEN is not set in the MCP server environment." } } };
+    const token = await keelToken();
+    if (!token) {
+      return { ok: false, status: 0, data: { error: { type: "config", message: "KEEL_TOKEN is not set in the MCP server environment, and no local key could be derived." } } };
     }
-    headers.Authorization = `Bearer ${KEEL_TOKEN}`;
+    headers.Authorization = `Bearer ${token}`;
   }
   try {
     const res = await fetch(`${KEEL_URL}${path}`, {
@@ -57,7 +83,7 @@ const HINTS = {
   401: "Bearer missing or wrong; set KEEL_TOKEN for this MCP server.",
   409: "Keel is switched off. No model call was made; decide without Keel or ask the user.",
   429: "Rate limited (120 req/60s). Back off and retry later.",
-  503: "decider-pro-1.0.0 needs the Keel-Pro sidecar (serve/keel_pro_server.py). Retry with decider-latest or start the sidecar.",
+  503: "The pinned model is not available: decider-pro-1.0.0 needs the Keel-Pro sidecar, decider-upstream needs KEEL_UPSTREAM_URL on the Keel server. Retry with decider-latest or start that backend.",
 };
 
 function toResult({ ok, status, data }) {
@@ -102,7 +128,7 @@ server.registerTool(
         .union([z.string(), z.record(z.string(), z.unknown())])
         .describe("Facts to decide on (string or JSON object, ≤ 8000 chars). No secrets."),
       questions: z.record(z.string(), question).describe("Map of question id → question. 1-8 questions."),
-      model: z.string().optional().describe("Model alias; default decider-latest (Keel-Lite). decider-pro-1.0.0 pins Keel-Pro when its sidecar runs."),
+      model: z.string().optional().describe("Model alias; default decider-latest (Keel-Lite). decider-pro-1.0.0 pins Keel-Pro when its sidecar runs; decider-upstream pins the System One server set in KEEL_UPSTREAM_URL (e.g. karpo-decision)."),
     },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
