@@ -7,6 +7,8 @@ package major version.
 
 ## [Unreleased]
 
+## [3.1.0] — 2026-12-14
+
 ### Added
 - `decider-upstream` pin: forwards System One requests to any compatible server set in `KEEL_UPSTREAM_URL` (for
   example karpo-decision), behind Keel's key, switch, rate limit and MCP tools. Loopback only unless
@@ -95,5 +97,6 @@ First public, open-source release.
 - Lexical decider (`decider-1.2.0`), the System One wire (`POST /api/v1/systemone`),
   the on/off switch and Copilot agent files.
 
-[Unreleased]: https://github.com/sivamatic/Keel/compare/v3.0.0...HEAD
+[Unreleased]: https://github.com/sivamatic/Keel/compare/v3.1.0...HEAD
+[3.1.0]: https://github.com/sivamatic/Keel/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/sivamatic/Keel/releases/tag/v3.0.0

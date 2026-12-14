@@ -103,7 +103,7 @@ const question = z.object({
     .describe("choice: {label: meaning} (2-12). score: ordered levels low→high (2-10). noul: optional {true, false}."),
 });
 
-const server = new McpServer({ name: "keel", version: "1.0.0" }, { instructions: INSTRUCTIONS });
+const server = new McpServer({ name: "keel", version: "1.1.0" }, { instructions: INSTRUCTIONS });
 
 server.registerTool(
   "keel_status",
