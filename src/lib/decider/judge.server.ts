@@ -4,6 +4,7 @@ import {
   LEXICAL_MODEL,
   PREVIOUS_MODEL,
   PRO_MODEL,
+  UPSTREAM_MODEL,
   resolveModel,
   wantsLexical,
   type WeightBag,
@@ -66,6 +67,14 @@ export async function execute(input: unknown): Promise<ExecuteResult> {
       return fail(503, "model_unavailable", `${PRO_MODEL} needs the Keel-Pro sidecar (serve/keel_pro_server.py, see artifacts/parity/pro/SERVE.md). No decision was made.`);
     }
     model = PRO_MODEL;
+  } else if (resolveModel(parsed.request.model) === UPSTREAM_MODEL) {
+    const { upstreamWeights } = await import("./upstream.server");
+    const upstream = await upstreamWeights(parsed.request);
+    if (!upstream) {
+      return fail(503, "model_unavailable", `${UPSTREAM_MODEL} needs KEEL_UPSTREAM_URL set to a running System One server (loopback unless KEEL_UPSTREAM_ALLOW_REMOTE=1; see docs/upstream.md). No decision was made.`);
+    }
+    weights = upstream.weights;
+    model = upstream.model;
   } else if (!wantsLexical(parsed.request.model) && process.env.KEEL_ENGINE !== "lexical") {
     const { neuralWeights, loadModel, previousModelDir } = await import("./neural.server");
     // A decider-2.0.0 pin answers from models/keel-2 when it is on disk; otherwise the default model answers.

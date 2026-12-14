@@ -60,7 +60,7 @@
     "test": "node --test scripts/migration-plan.test.mjs && npm run test:keel",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test:keel": "node --experimental-strip-types --test src/lib/decider/wire.test.ts src/lib/decider/local.test.ts src/lib/decider/eval.test.ts src/lib/decider/jev-compare.test.ts src/lib/decider/neural.test.ts src/lib/decider/msd1-compare.test.ts src/lib/decider/systemone-route.test.ts src/lib/decider/pro.test.ts src/lib/loopback.test.ts",
+    "test:keel": "node --experimental-strip-types --test src/lib/decider/wire.test.ts src/lib/decider/local.test.ts src/lib/decider/eval.test.ts src/lib/decider/jev-compare.test.ts src/lib/decider/neural.test.ts src/lib/decider/msd1-compare.test.ts src/lib/decider/systemone-route.test.ts src/lib/decider/pro.test.ts src/lib/decider/upstream.test.ts src/lib/loopback.test.ts",
     "keel:bench": "node --experimental-strip-types scripts/keel-bench.ts --model models/keel-3 --out artifacts/keel-3-report",
     "keel:compare-jev": "node --experimental-strip-types scripts/compare-jev.ts",
     "keel:compare-msd1": "node --experimental-strip-types scripts/compare-msd1.ts",
