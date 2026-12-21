@@ -3,7 +3,7 @@
 #   docker run --rm -p 8080:8080 -e KEEL_SECRET=<a long random string> keel
 # See docs/deployment.md.
 
-FROM node:22-bookworm-slim AS build
+FROM node:25-bookworm-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -12,7 +12,7 @@ RUN npm run build
 # The MCP server's own dependencies (mcp/package.json), so `docker exec -i keel node mcp/keel-mcp-server.mjs` works.
 RUN mkdir -p /mcp && cp mcp/package.json /mcp/ && cd /mcp && npm install --no-audit --no-fund --omit=dev
 
-FROM node:22-bookworm-slim
+FROM node:25-bookworm-slim
 LABEL org.opencontainers.image.title="Keel" \
       org.opencontainers.image.description="Local typed decision model (System One wire)" \
       org.opencontainers.image.licenses="Apache-2.0" \
